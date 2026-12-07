@@ -1,6 +1,6 @@
 # WEB-64 · Spec MVP PPW
 
-Bản nháp tổng hợp từ kế hoạch WEB-63, bàn giao của Leader và spec UX v0.1 của Designer. Kiet đã chọn frontend ReactJS với JavaScript, backend NestJS, cấu trúc thư mục và quy trình [Spec-Driven Development](workflow.md). Các đề xuất MVP bên dưới chờ Kiet duyệt. [Checklist nghiệm thu](WEB-64-checklist.md).
+Bản nháp tổng hợp từ kế hoạch WEB-63, bàn giao của Leader và spec UX v0.1 của Designer. Kiet đã chọn frontend ReactJS với JavaScript, backend NestJS, cấu trúc thư mục và quy trình [Spec-Driven Development](workflow.md). Các đề xuất MVP bên dưới chờ Kiet duyệt. [Checklist nghiệm thu](mvp-acceptance-checklist.md).
 
 ## Độc giả và mục tiêu
 

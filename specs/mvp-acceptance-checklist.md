@@ -1,6 +1,6 @@
 # WEB-64 · Checklist nghiệm thu MVP
 
-Các mục AC1–AC8 trong [spec MVP](WEB-64-mvp.md) đang chờ Kiet duyệt. Bảng mô tả cách kiểm tra sau khi có ứng dụng. Tại WEB-64, trạng thái thực thi của tất cả mục là **chưa chạy**.
+Các mục AC1–AC8 trong [spec MVP](mvp.md) đang chờ Kiet duyệt. Bảng mô tả cách kiểm tra sau khi có ứng dụng. Tại WEB-64, trạng thái thực thi của tất cả mục là **chưa chạy**.
 
 | ID | Điều kiện đạt | Evidence cho PR triển khai |
 | --- | --- | --- |
