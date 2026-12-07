@@ -1,6 +1,6 @@
 # Spec MVP PPW
 
-Kiet đã chọn frontend ReactJS với JavaScript, backend NestJS, cấu trúc thư mục và quy trình [Spec-Driven Development](workflow.md). Các đề xuất MVP bên dưới chờ Kiet duyệt. [Checklist nghiệm thu](mvp-acceptance-checklist.md).
+Kiet đã chọn frontend ReactJS với JavaScript, backend NestJS, cấu trúc thư mục và quy trình [Spec-Driven Development](workflow.md). Các đề xuất MVP bên dưới chờ Kiet duyệt. [Checklist nghiệm thu](checklist.md).
 
 ## Độc giả và mục tiêu
 
