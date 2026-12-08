@@ -6,6 +6,13 @@ and NestJS with TypeScript in `backend/`. See [MVP spec](specs/mvp.md),
 This foundation provides a connection check; portfolio content, project APIs,
 database integration, and hosting are separate work.
 
+The [profile design proposal](specs/profile.md),
+[interaction design](designs/UX/profile.md) and
+[profile verification cases](tests/profile.md) describe the next profile page.
+Open `designs/UI/profile.html` directly in a browser to review its responsive
+layout and keyboard interactions. This standalone preview contains marked sample
+content and awaits confirmation; it is separate from the current React app.
+
 ## Prerequisites and installation
 
 Use Node.js 24 LTS (see `.nvmrc`) and npm 11. Run from the repository root in
