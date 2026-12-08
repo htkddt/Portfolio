@@ -20,6 +20,14 @@ Luồng chính đi từ hồ sơ qua View projects, chọn dự án, đọc chi 
 
 Đề xuất giới hạn vùng nội dung desktop ở 1120 px. Hồ sơ và chi tiết dùng một cột, danh sách dùng hai cột khi đủ chỗ. Mobile dùng một cột, giữ thứ tự nội dung. Hai liên kết điều hướng luôn hiện và có thể xuống dòng. Đề xuất nền sáng trung tính, một màu nhấn, kiểu chữ hệ thống, phân cấp tiêu đề rõ ràng. Màu cụ thể, ảnh đại diện và thiết kế chi tiết chờ xác nhận trong giai đoạn thiết kế giao diện.
 
+Riêng trang hồ sơ, Kiet đã chọn hướng **Nhật ký kỹ thuật** ngày 08/12/2026,
+thay cho đề xuất nền sáng và một cột desktop ở trên: nền xanh than, nhãn monospace,
+lưới desktop bất đối xứng, giới thiệu là khối chính, kinh nghiệm gần nhất có ô
+riêng, các vai trò trước theo timeline và kỹ năng chia nhóm. Mobile vẫn một cột
+giới thiệu → kinh nghiệm → kỹ năng. [Thiết kế hồ sơ](profile.md) ghi chi tiết
+bản mẫu mới và các quyết định còn mở. Lựa chọn phong cách chưa phê duyệt nội dung
+công khai hoặc phương án điều hướng tạm thời.
+
 Dùng các vùng header, nav, main, footer, một H1 mỗi trang và skip link đến main. Dùng liên kết để điều hướng và nút cho Retry. Tab và Shift+Tab theo thứ tự đọc, Enter mở liên kết, Enter hoặc Space kích hoạt nút. Focus nhìn thấy rõ, không bị che hoặc kẹt. Đề xuất tương phản chữ thường từ 4.5:1 và vùng nhấn chính từ 44 × 44 px.
 
 | Trạng thái | Hành vi đề xuất |

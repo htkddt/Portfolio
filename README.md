@@ -11,7 +11,9 @@ The [profile design proposal](specs/profile.md),
 [profile verification cases](tests/profile.md) describe the next profile page.
 Open `designs/UI/profile.html` directly in a browser to review its responsive
 layout and keyboard interactions. This standalone preview contains marked sample
-content and awaits confirmation; it is separate from the current React app.
+content in the selected Engineering Journal direction: navy background, monospace
+labels and an asymmetric desktop grid that becomes one column on mobile. Final
+design and public copy await confirmation; this is separate from the React app.
 
 ## Prerequisites and installation
 

@@ -1,20 +1,22 @@
 # Profile interaction design
 
-Design candidate; confirmation gates are in [the profile spec](../../specs/profile.md).
-Editable preview: [profile.html](../UI/profile.html). All bracketed preview text is
-sample content, with no personal facts. The review banner belongs only to the
-prototype.
+Engineering Journal candidate, following Kiet's selected direction. Confirmation
+gates are in [the profile spec](../../specs/profile.md).
+Editable preview: [profile.html](../UI/profile.html). The headline and all bracketed
+text are sample content, with no personal facts. Review labels and the sample-copy
+notice belong only to the prototype.
 
 ## Reading order and structure
 
 1. A skip link, revealed on focus, targets `main#main` with `tabindex="-1"`.
 2. Header: approved display name as plain text and a labeled primary navigation.
    Candidate links: Profile → `#main`, Experience → `#experience`, Skills → `#skills`.
-3. Main: one H1 containing the approved display name, followed by a short
-   introduction. Keep text to about 65 characters per line.
-4. Experience: H2, then entries in the approved reverse chronological order.
-   Each entry has an H3 role, organization, date range and contribution bullets.
-   Dates wrap above the entry body on small screens rather than being clipped.
+3. Main: an introduction panel with one H1 headline and short introduction; the
+   approved name appears in the header. Keep introduction text within 44ch.
+4. Experience: Latest experience H2 in a dedicated card, then Earlier experience
+   H2 with a timeline of previous roles. The latest role is not duplicated in the
+   timeline. Roles remain in the approved reverse chronological order. Each entry
+   has an H3 role, organization, date range and contribution bullets.
 5. Skills: H2, then H3 group names and ordinary lists. No proficiency meters or
    unsupported ranking claims.
 6. Footer: approved contact links when provided. Omit the contact region entirely
@@ -30,13 +32,15 @@ subject to the staged-navigation decision in the spec.
 | Property | Candidate |
 | --- | --- |
 | Outer container | Centered; maximum 70rem (1120 px at default size), includes side padding. |
-| Reading column | Maximum 46rem; introduction maximum 65ch. |
+| Desktop composition | From 60rem (960 px at default font size), two grid columns in ratio 1.4:1. First row: main introduction / latest experience; second row: earlier experience / skills. Each row sizes to content. |
+| Mobile/tablet composition | Below 60rem, one column: introduction → latest experience → earlier experience → skills. No CSS reordering or duplicated content. |
+| Reading width | Introduction maximum 44ch; grid cells use `minmax(0, ...)` so long text can wrap. |
 | Side padding | 1.25rem on small screens, 2rem from 48rem viewport width. |
-| Flow | One column throughout; header wraps and navigation moves below the name below 48rem. |
-| Type | Existing `system-ui, sans-serif`; body 1rem / 1.6; H1 fluid 2.25–3.5rem, no fixed text height. |
-| Rhythm | 4/8 px derived spacing; section separation 3.5rem small and 5rem large. |
-| Colors | Canvas #fafafa, surface #ffffff, text #202124, secondary #525866, accent #174ea6, border #d9dde3. |
-| Focus | 3px #174ea6 outline, 3px offset; reserved surrounding space, never clipped. |
+| Header | Name and always-visible section links; nav moves below the name below 60rem and wraps naturally. No hamburger. |
+| Type | `system-ui, sans-serif` for prose; `ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace` for section labels, navigation and dates. Body 1rem / 1.6; H1 fluid 3–5.75rem with deliberate two-line sample headline; no fixed text height. |
+| Rhythm | 1rem mobile / 1.25rem desktop grid gutters; 1.5rem mobile / 2rem tablet panel padding; introduction 2.5rem padding on desktop. Square panel corners and fine separators. |
+| Colors | Canvas #101c27, surface #1b2b38, text #edf5fa, secondary #c5d3de, accent #a5e79c, decorative border #344956, skill-tag border #587080. |
+| Focus | 3px #a5e79c outline, 4px offset; reserved surrounding space, never clipped. |
 | Links | Underlined in body; navigation has underline on hover/focus; do not rely on color alone. |
 | Targets | Navigation/contact controls at least 44 × 44 CSS px, with wrapping labels. |
 | Overflow | Flex children may shrink; long public words and URLs wrap; no line clamp. |
@@ -45,6 +49,14 @@ At 360/768/1440 CSS px and at 200% text size, preserve DOM order, readable text
 and every action. At browser zoom, use available CSS viewport width without fixed
 heights or transforms. Border colors are decorative; text and focus carry meaning.
 Keep system colors in forced-color mode and avoid removing outlines.
+
+The asymmetric grid gives the introduction priority while keeping the newest role
+in view. Monospace section numbers, timeline markers and square skill tags carry
+the journal direction without a fake terminal, invented metrics or status claims.
+The timeline line, dots and brand mark are decorative. Skill tags are ordinary
+list items, not buttons; explicit list roles preserve semantics when bullets are
+removed. Only the existing section links enter the Tab sequence. Keep the latest
+and earlier experience in DOM order when turning the candidate into React.
 
 ## Keyboard and focus
 

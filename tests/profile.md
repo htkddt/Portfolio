@@ -10,8 +10,8 @@ checks must be reported separately from React and approved-content checks.
 | Case / AC | Steps | Expected result |
 | --- | --- | --- |
 | Content / AC1, AC7 | Compare every rendered string, title, metadata, URL and any asset/alt with the confirmed public inventory. Inspect source and hidden content as well. | Only approved facts and assets appear; no CV data, placeholder prose or unapproved contact details. |
-| Reading order / AC1, AC6 | Open `/`; inspect headings, landmarks and accessibility tree. | One H1; introduction → Experience → Skills → optional contacts. Role H3s and group H3s sit under the right H2. Nav is labeled. |
-| Viewports / AC5 | Capture 360×800, 768×1024 and 1440×1000 at default text size. Check long organization names, dates, skill labels and URLs. | One readable column, wrapping header, no horizontal document overflow, clipped controls or overlapping text. |
+| Reading order / AC1, AC6 | Open `/`; inspect headings, landmarks and accessibility tree. | One H1; introduction → latest experience → earlier experience → skills → optional contacts. Role H3s and group H3s sit under the right H2. Nav is labeled; skill tags remain lists. |
+| Viewports / AC5 | Capture 360×800, 768×1024 and 1440×1000 at default text size. Check long organization names, dates, skill labels and URLs. | At 1440 px, introduction/latest role form the first 1.4:1 row and timeline/skills the second. Below 960 px, one column in DOM order. Header wraps; no horizontal document overflow, clipped controls or overlaps. |
 | Text resize / AC5 | In the browser, double text size at each viewport; inspect and capture. Also test browser zoom 200% and record resulting CSS viewport. | Text and controls grow/reflow, all content and focus remain usable. CSS root-font doubling is useful prototype evidence but does not replace browser text/zoom checks on React. |
 | Keyboard / AC6 | Reload without hash. Tab to skip link, Enter; reload and Tab through each header/contact link; Shift+Tab back; Enter each link. | Skip link is visible on focus and focuses main; target headings receive visible focus and are not ordinary Tab stops; forward/reverse order matches DOM. No trap or offscreen focus. Space is not required to activate links. |
 | Hash / AC6 | Open `/#skills`, then activate Experience; use Back/Forward, reload, and activate the current section again. | Correct heading gets focus and is visible; history returns to the selected section; reactivation does not create duplicate entries. Empty hash targets main. |
@@ -30,12 +30,14 @@ complete application acceptance or the project flow.
 
 ## Prototype verification record
 
-The standalone HTML candidate was checked in headless Chromium 159.0.8154.6.
+The Engineering Journal HTML candidate was checked in headless Chromium 159.0.8154.6.
 At 360×800, 768×1024 and 1440×1000, both default and doubled root font size had
 document scroll width equal to viewport width. All navigation targets were at
 least 44×44 CSS px. Each view had one H1 and every visible link had a real local
-target. Screenshots were captured for all six combinations; the default layouts
-and the 360 px doubled-text layout were visually inspected.
+target. Panel coordinates confirmed the 1.4:1 desktop grid at 1440 px and the
+single-column introduction → latest role → earlier roles → skills order at
+360/768 px. Screenshots were captured for all six combinations; all three default
+layouts and the mobile section-focus screenshot were visually inspected.
 
 First Tab revealed Skip to content and Enter focused main. Forward order was
 Skip to content → Profile → Experience → Skills; reverse Tab and Enter on
@@ -43,8 +45,10 @@ Experience worked. Section focus had a 3 px outline. Back, Forward, direct
 `#skills` entry and reactivation without duplicate history were checked. Forced
 colors retained a solid 3 px target outline. No browser script errors occurred.
 
-Calculated contrast ratios: body/canvas 15.42:1, secondary/canvas 6.83:1,
-accent/canvas 7.52:1, review-banner text/background 6.98:1, body/surface 16.10:1.
+Calculated contrast ratios: body/canvas 15.64:1, body/surface 13.14:1,
+secondary/canvas 11.29:1, secondary/surface 9.49:1, accent/canvas 11.92:1 and
+accent/surface 10.01:1. The accent also supplies the focus outline against both
+backgrounds; decorative separators are not the sole cue for any control.
 
 Limitations: root-font doubling is a text-reflow simulation, not a browser zoom
 or native text-only resize result. No screen reader or React application was
