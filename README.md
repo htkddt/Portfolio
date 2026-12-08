@@ -3,17 +3,19 @@
 Local foundation for the personal portfolio: React with JavaScript in `frontend/`
 and NestJS with TypeScript in `backend/`. See [MVP spec](specs/mvp.md),
 [acceptance checklist](specs/checklist.md), and [verification cases](tests/local-foundation.md).
-This foundation provides a connection check; portfolio content, project APIs,
-database integration, and hosting are separate work.
+The local React draft renders the Engineering Journal profile at `/` with clearly
+marked sample content. Project APIs, database integration and hosting are separate work.
 
 The [profile design proposal](specs/profile.md),
 [interaction design](designs/UX/profile.md) and
-[profile verification cases](tests/profile.md) describe the next profile page.
+[profile verification cases](tests/profile.md) describe the profile draft.
 Open `designs/UI/profile.html` directly in a browser to review its responsive
 layout and keyboard interactions. This standalone preview contains marked sample
 content in the selected Engineering Journal direction: navy background, monospace
 labels and an asymmetric desktop grid that becomes one column on mobile. Final
-design and public copy await confirmation; this is separate from the React app.
+design, public copy and final navigation await confirmation. The React draft
+matches this preview and temporarily omits Projects/View projects. The project
+entry requirement remains pending; this draft is not ready for publication.
 
 ## Prerequisites and installation
 
@@ -45,7 +47,12 @@ cd frontend
 npm run dev
 ```
 
-Open <http://127.0.0.1:5173>. The page displays `Backend connected.` when React
+Open <http://127.0.0.1:5173> to review the sample profile. Use Profile, Experience
+and Skills to navigate within the page, or Tab/Shift+Tab and Enter to check focus.
+The first Tab reveals Skip to content. The profile works without the backend.
+
+Open <http://127.0.0.1:5173/health> for the local connection check, separate from
+the profile. This page displays `Backend connected.` when React
 receives `{"status":"ok"}` from NestJS. In browser developer tools, Network shows
 `GET /api/health` with status 200 and that JSON body. Use Retry to repeat the call.
 Stop the backend and retry to see the error; restart it and retry to recover.
@@ -104,7 +111,8 @@ npm run preview
 ```
 
 Backend output is `backend/dist/`; frontend output is `frontend/dist/`. Open
-<http://127.0.0.1:4173> and repeat the health check. Preview includes the local
+<http://127.0.0.1:4173> for the profile and <http://127.0.0.1:4173/health>
+to repeat the health check. Preview includes the local
 API proxy. Static files alone do not include a proxy; hosting and production
 API routing must be defined separately before deployment.
 
@@ -126,5 +134,11 @@ npm test
 Backend tests verify the HTTP health contract and 404 handling. Chromium tests
 verify an actual React request through the Vite proxy in development and build
 preview, a custom backend port, malformed responses, HTTP failure, Retry and
-recovery. Test sources live in `tests/integration_test/`. These are local checks;
+recovery at `/health`. Profile tests verify dev/build-preview rendering without
+backend requests, responsive layout, doubled root font, keyboard focus, hashes,
+history, forced colors and native Chromium tab zoom at 200%. A test-only local
+extension sets tab zoom; it is not part of the app. Screenshots and measurements
+are written to ignored `.local-check/profile/`. See [profile cases](tests/profile.md)
+for remaining public-content and screen-reader checks.
+Test sources live in `tests/integration_test/`. These are local checks;
 no CI workflow is configured yet. Record results against the full PR head SHA.

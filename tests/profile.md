@@ -6,6 +6,8 @@ Prepared before React implementation. Baseline: [MVP](../specs/mvp.md),
 
 These cases are an acceptance plan, not recorded application passes. Prototype
 checks must be reported separately from React and approved-content checks.
+The local React draft is authorized to use explicitly marked sample copy.
+This exception does not pass the public-content or full MVP criteria below.
 
 | Case / AC | Steps | Expected result |
 | --- | --- | --- |
@@ -56,3 +58,46 @@ tested, no approved public-content comparison was possible, and no frontend buil
 was run for this design-only candidate. The final application cases above remain
 pending. Screenshots and the measurement report accompany the design handoff;
 the issue/PR records the full candidate SHA.
+
+## Local React draft verification
+
+Run `npm ci` and `npm run build` in both apps, then `npm test` in backend and
+frontend. Frontend tests start isolated dev/preview servers and close them when
+finished. They use the installed Chromium browser (`npx playwright install chromium`
+if needed). No manual server or backend is needed for profile tests. On a sandbox
+that blocks child processes, run the same tests with permission to spawn Chromium.
+
+The React implementation was checked with Chromium 159.0.8154.6 in development
+and build preview. All commands above exited 0; backend has one passing test and
+frontend reports seven passing tests including nested cases. Existing health
+tests now visit `/health` and retain real NestJS/proxy responses, malformed JSON,
+HTTP failure, Retry and recovery checks.
+
+Profile evidence covers 360×800, 768×1024 and 1440×1000 at default and doubled
+root font size. No horizontal document overflow; header links are at least
+44×44 CSS px. The 1440 px desktop grid retains its 1.4:1 ratio, and 360/768 px
+stack in DOM order. Media-query rem units use the browser's initial font size;
+root font overrides increase text but do not themselves change the breakpoint.
+Six full-page screenshots and a mobile focus screenshot are captured in
+`.local-check/profile/` (ignored by Git).
+
+Native Chromium tab zoom was also set to 200% with a test-only extension. A
+1440×1000 browser viewport reports 720×500 CSS px, reflows to one column with no
+horizontal overflow, and retains keyboard skip navigation. Its screenshot is
+`react-browser-zoom-200.png`; this is actual browser zoom, separate from root
+font simulation. Native OS text-only settings have not been tested.
+
+Skip link, Tab/Shift+Tab order, Enter, target focus with 3 px outline, direct hash,
+reload, Back/Forward, repeated current-section activation without duplicate
+history, empty hash and forced colors pass. One H1, named navigation, grouped
+skill lists and omitted optional assets are preserved. The profile has no live
+region, makes zero API requests and remains usable with API requests blocked.
+Unknown paths show Not found and a working link to the profile. No browser
+script errors were recorded. `react-review.json` contains measurements and
+browser details; evidence is attached to the issue handoff, with the full tested
+head SHA in the PR metadata.
+
+Public-copy comparison, final navigation approval, AC1 project entry, project
+routes and screen-reader verification remain pending. The inherited design
+colors preserve the prototype's calculated contrast ratios above; no new color
+palette is introduced. These draft checks do not declare AC1–AC8 fully accepted.

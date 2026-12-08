@@ -4,7 +4,8 @@ Engineering Journal candidate, following Kiet's selected direction. Confirmation
 gates are in [the profile spec](../../specs/profile.md).
 Editable preview: [profile.html](../UI/profile.html). The headline and all bracketed
 text are sample content, with no personal facts. Review labels and the sample-copy
-notice belong only to the prototype.
+notice also appear in the explicitly authorized local React draft. They must be
+replaced with approved content before public acceptance.
 
 ## Reading order and structure
 

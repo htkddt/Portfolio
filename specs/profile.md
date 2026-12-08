@@ -5,6 +5,12 @@ confirmed for the next design iteration by Leader. This revised candidate still
 needs final design review and approved public copy. The MVP checklist remains the
 acceptance baseline; the direction selection does not approve public content.
 
+Local draft authorization: on 8 December 2026, Kiet requested working draft code
+and Leader authorized React implementation of this direction using the marked
+sample content, with Profile/Experience/Skills anchors and Projects/View projects
+temporarily omitted. This permits local review only. Public copy, final navigation
+and the AC1 project entry remain pending; no public release is authorized.
+
 ## Scope and implementation boundary
 
 Design `/` with an introduction, reverse chronological experience and grouped
@@ -31,7 +37,7 @@ The [verification cases](../tests/profile.md) are recorded before implementation
 | Public content | Exact display name, headline, introduction, experience entries and skill groups must be confirmed before implementing the public page. | Awaiting Kiet |
 
 The staged navigation proposal differs from the full MVP's two-link header and
-View projects action. Kiet must confirm it before implementation. AC1's project
+View projects action. Kiet must confirm it before public acceptance. AC1's project
 entry remains pending until project routes are delivered; it must not be reported
 as passed for a profile-only candidate. Keep AC2 and the project portions of
 AC3/AC4/AC6 for the project delivery. Once the destination exists, restore the
@@ -65,12 +71,20 @@ metadata, JSON, screenshots and API payloads.
 
 ## Delivery and evidence
 
-Only design/specification artifacts change in this candidate. The existing React
-health check and NestJS implementation remain as the local foundation until the
-profile is implemented. Developer must update README local checking instructions
-and review the existing health-page tests when replacing that screen.
+The local React draft implements the prototype at `/` with an explicit sample
+notice and generic draft title. It carries a `noindex, nofollow` directive; that
+directive is not access control or permission to deploy. Sample placeholders do
+not satisfy public-content acceptance. No personal facts are added.
+
+Profile navigation focuses main or the target H2 and supports direct hash entry,
+Back/Forward and reactivation without duplicate history. The static profile makes
+no backend request. The existing connection-check component is retained at
+`/health`, with the same API, Retry and failure/recovery behavior. Unknown paths
+render Not found with a return link. NestJS and the API contract are unchanged.
+No router dependency is needed for these local entry points. The
+[README](../README.md) documents local run/build and separate health verification.
 
 Prototype screenshots and measured checks demonstrate the design candidate only.
-Application content approval, React integration, real assistive technology,
-frontend build and full MVP navigation require their own evidence on the final
-implementation SHA. See [MVP](mvp.md) and [acceptance checklist](checklist.md).
+React evidence is recorded separately in [verification cases](../tests/profile.md).
+Application content approval, real assistive technology and full MVP navigation
+remain pending. See [MVP](mvp.md) and [acceptance checklist](checklist.md).
