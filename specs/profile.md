@@ -1,15 +1,16 @@
-# Profile page design proposal
+# Profile page specification
 
 Status: Engineering Journal direction selected by Kiet on 8 December 2026 and
-confirmed for the next design iteration by Leader. This revised candidate still
-needs final design review and approved public copy. The MVP checklist remains the
-acceptance baseline; the direction selection does not approve public content.
+confirmed for implementation by Leader. On 8 December 2026, Kiet authorized
+publication of his professional profile and Leader instructed replacement of the
+sample React content using his supplied CV. The MVP checklist remains the
+acceptance baseline. Final navigation and review remain pending.
 
-Local draft authorization: on 8 December 2026, Kiet requested working draft code
-and Leader authorized React implementation of this direction using the marked
-sample content, with Profile/Experience/Skills anchors and Projects/View projects
-temporarily omitted. This permits local review only. Public copy, final navigation
-and the AC1 project entry remain pending; no public release is authorized.
+The earlier sample-only draft authorization is superseded for professional copy.
+Keep Profile/Experience/Skills anchors and the existing temporary omission of
+Projects/View projects while its final confirmation proceeds separately. The
+AC1 project entry remains pending. Publication permission for content does not
+authorize deployment, merging or publishing the original CV.
 
 ## Scope and implementation boundary
 
@@ -31,10 +32,10 @@ The [verification cases](../tests/profile.md) are recorded before implementation
 | Decision | Proposed candidate | Approval state |
 | --- | --- | --- |
 | Layout direction | Engineering Journal: navy canvas, green accent, monospace labels; asymmetric 1.4:1 desktop grid, latest experience card, earlier-role timeline and grouped skills. Maximum 1120 px; single column below 960 px. | Direction selected by Kiet; revised candidate awaiting review |
-| Language | English UI labels; public prose must be supplied or approved separately. | Awaiting Kiet |
+| Language | English labels and professional prose from the supplied English CV. | Authorized by Leader's content handoff |
 | Navigation during the profile-only stage | Profile, Experience and Skills are working in-page links. Omit Projects and View projects until `/projects` exists and is verified. Do not link to a placeholder or health screen. | Awaiting Kiet |
-| Optional assets | No portrait, contact links or downloadable CV in the initial candidate. Add only individually approved assets/URLs. | Awaiting Kiet |
-| Public content | Exact display name, headline, introduction, experience entries and skill groups must be confirmed before implementing the public page. | Awaiting Kiet |
+| Optional assets | No portrait, contact links or downloadable CV in this profile revision. Keep the original CV and unrelated personal data internal. | Outside the professional-content handoff |
+| Public content | Use the CV identity, profile paragraph, both professional roles with dates/contributions, and technical skill groups. | Kiet authorized professional publication; source comparison required |
 
 The staged navigation proposal differs from the full MVP's two-link header and
 View projects action. Kiet must confirm it before public acceptance. AC1's project
@@ -45,36 +46,42 @@ Projects header link and View projects action to `/projects`; do not introduce
 project cards in the profile delivery.
 
 The selected Engineering Journal direction supersedes the earlier light,
-single-column desktop proposal. The headline “Building with intent.” is sample
-design copy, not approved biographical text. Numeric section labels identify
-reading order, not years of experience, proficiency or availability.
+single-column desktop proposal. The HTML preview retains historical sample copy;
+React uses the sourced title “Software Engineer.” and professional content.
+Numeric section labels identify reading order, not years of experience,
+proficiency or availability.
 
 ## Public content confirmation record
 
-No approved public copy or asset inventory was found in the repository or the
-reviewed specification discussion. A merged specification does not supply the
-missing copy. The CV is an internal reference, not a publication permission.
-Do not transcribe private source content into this table while seeking approval.
+Source: the owner-supplied CV, pages 1–2. The permission record and source
+attachment reference live in the issue/PR metadata. The original document and
+extracted private working copies stay outside Git and frontend assets.
 
-| Field | Confirmation needed before use | Current state |
+| Field | Sourced public scope | Current state |
 | --- | --- | --- |
-| Identity and introduction | Exact public display name, page title, H1 headline, introduction and language. | Missing |
-| Experience | Included entries and order; exact role, organization, dates and contribution text. | Missing |
-| Skills | Exact group labels, skills and their ordering. | Missing |
-| Contact | Each label, URL/destination and permission to publish; explicit omission is valid. | Omit in candidate; awaiting confirmation |
-| Images | File, ownership/use permission, crop and exact alt text; explicit omission is valid. | Omit in candidate; awaiting confirmation |
-| CV download | Specific permission and a public-safe file. | Omitted; no permission found |
+| Identity and introduction | Huynh Tuan Kiet (case normalized from the CV); Software Engineer; original profile paragraph and embedded/C/C++ focus. | CV p. 1; authorized |
+| Latest experience | Embedded Software Engineer, Ban Vien Corporation (Onsite at Renesas), May 2026–Present; SCP project, technologies and six original contribution bullets. | CV p. 1; authorized |
+| Earlier experience | C++ Developer, TerraLogic Inc., Jun 2024–May 2026; NoC development tools, technologies and five original contribution bullets. | CV p. 1; authorized |
+| Skills | Programming; Embedded & System; Protocols; Testing & Quality; Tools. Preserve the original 32 labels and group order. | CV p. 2; authorized |
+| Contact, images, CV download | Omitted; no original CV, personal contact payload or portrait is included. | Outside this revision |
+| Other CV sections | Standalone projects, education, location and language scores are not part of this profile-content revision. | Omitted |
 
-Record Kiet's confirmation reference with the final approved copy before the
-Developer adds it to React. Keep unapproved values out of source, hidden DOM,
-metadata, JSON, screenshots and API payloads.
+Public fields live in `frontend/src/profile.js`. Each role keeps its supplied
+month/year range; the latest role has its own card and earlier roles form a
+reverse chronological timeline. Do not split multi-year contributions into
+invented annual milestones. This array can accept future owner-supplied entries.
+
+Owner verification still needed: confirm that May 2026–Present and the current
+SCP role remain accurate; provide any year-specific lessons, dates or outcomes
+to add. The CV does not describe annual lessons, so none are invented. No day
+precision, seniority, performance metrics or proficiency rankings are inferred.
 
 ## Delivery and evidence
 
-The local React draft implements the prototype at `/` with an explicit sample
-notice and generic draft title. It carries a `noindex, nofollow` directive; that
-directive is not access control or permission to deploy. Sample placeholders do
-not satisfy public-content acceptance. No personal facts are added.
+The React profile implements the selected layout at `/` with sourced professional
+content, a matching title/description and no sample placeholders. It retains
+`noindex, nofollow` while the PR is Draft; deployment is separate work. The
+standalone HTML remains a design reference and is not the current content source.
 
 Profile navigation focuses main or the target H2 and supports direct hash entry,
 Back/Forward and reactivation without duplicate history. The static profile makes
@@ -86,5 +93,5 @@ No router dependency is needed for these local entry points. The
 
 Prototype screenshots and measured checks demonstrate the design candidate only.
 React evidence is recorded separately in [verification cases](../tests/profile.md).
-Application content approval, real assistive technology and full MVP navigation
-remain pending. See [MVP](mvp.md) and [acceptance checklist](checklist.md).
+Owner verification of current facts, real assistive technology and full MVP
+navigation remain pending. See [MVP](mvp.md) and [acceptance checklist](checklist.md).

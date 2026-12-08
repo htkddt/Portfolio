@@ -10,13 +10,14 @@ const { createServer, preview } = await import(pathToFileURL(requireFrontend.res
 const frontendRoot = fileURLToPath(new URL('../../frontend', import.meta.url));
 const evidence = new URL('../../.local-check/profile/', import.meta.url);
 
-test('sample React profile: layout, keyboard, history and backend independence', { timeout: 60000 }, async (t) => {
+test('professional React profile: content, layout, keyboard, history and backend independence', { timeout: 60000 }, async (t) => {
   await mkdir(evidence, { recursive: true });
   const browser = await chromium.launch({ headless: true });
   t.after(() => browser.close());
   const report = { browser: browser.version(), layouts: [], keyboard: [], limitations: [
     'Root font doubling is simulated text resize; native zoom is checked separately.',
-    'Screen reader and approved public content remain unverified.',
+    'Screen reader and native OS text-only settings remain unverified.',
+    'Present employment status, year-specific lessons and final project navigation require owner confirmation.',
   ] };
 
   for (const mode of ['development', 'preview']) {
@@ -38,9 +39,29 @@ test('sample React profile: layout, keyboard, history and backend independence',
       // No backend is started. Any accidental API request fails explicitly.
       await page.route('**/api/**', (route) => route.abort());
       await page.goto(origin);
-      await page.getByRole('heading', { level: 1, name: 'Building with intent.' }).waitFor();
+      await page.getByRole('heading', { level: 1, name: 'Software Engineer.' }).waitFor();
       assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
-      assert.match(await page.locator('.review').innerText(), /Sample content only/);
+      assert.equal(await page.title(), 'Huynh Tuan Kiet — Software Engineer');
+      assert.match(await page.locator('.brand').innerText(), /Huynh Tuan Kiet/);
+      const body = await page.locator('body').innerText();
+      assert.doesNotMatch(body, /sample|placeholder|\[Display name\]|\[Start date\]|\[Skill|Building with intent/i);
+      assert.doesNotMatch(body, /@|Stereo Vision|PID DC Motor|Bachelor of Engineering/);
+      assert.equal(await page.locator('.recent h3').innerText(), 'Embedded Software Engineer');
+      assert.equal(await page.locator('.recent .organization').innerText(), 'Ban Vien Corporation (Onsite at Renesas)');
+      assert.equal(await page.locator('.recent .period').innerText(), 'May 2026 — Present');
+      assert.equal(await page.locator('.recent .contributions li').count(), 6);
+      assert.equal(await page.locator('.timeline article').count(), 1);
+      assert.equal(await page.locator('.timeline h3').innerText(), 'C++ Developer');
+      assert.equal(await page.locator('.timeline .organization').innerText(), 'TerraLogic Inc.');
+      assert.equal(await page.locator('.timeline .period').innerText(), 'Jun 2024 — May 2026');
+      assert.equal(await page.locator('.timeline .contributions li').count(), 5);
+      assert.deepEqual(await page.locator('.skill-group h3').allTextContents(), [
+        'Programming', 'Embedded & System', 'Protocols', 'Testing & Quality', 'Tools',
+      ]);
+      assert.equal(await page.locator('.skills li').count(), 32);
+      assert.deepEqual(await page.locator('nav a').evaluateAll((links) => links.map((link) => link.getAttribute('href'))), [
+        '#main', '#experience', '#skills',
+      ]);
       assert.equal(await page.getByRole('navigation', { name: 'Primary' }).count(), 1);
       assert.equal(await page.getByRole('status').count(), 0);
       assert.equal(await page.locator('img, a[href^="mailto:"], a[download], a[href="/projects"]').count(), 0);
@@ -139,7 +160,7 @@ test('sample React profile: layout, keyboard, history and backend independence',
       await page.goto(`${origin}/missing`);
       await page.getByRole('heading', { name: 'Not found' }).waitFor();
       await page.getByRole('link', { name: 'Return to profile' }).click();
-      await page.getByRole('heading', { level: 1, name: 'Building with intent.' }).waitFor();
+      await page.getByRole('heading', { level: 1, name: 'Software Engineer.' }).waitFor();
     });
   }
   await t.test('native browser zoom at 200%', async (t) => {

@@ -6,12 +6,12 @@ Prepared before React implementation. Baseline: [MVP](../specs/mvp.md),
 
 These cases are an acceptance plan, not recorded application passes. Prototype
 checks must be reported separately from React and approved-content checks.
-The local React draft is authorized to use explicitly marked sample copy.
-This exception does not pass the public-content or full MVP criteria below.
+Kiet has authorized professional content from his CV. The current React profile
+must use sourced copy; the standalone HTML remains a historical sample prototype.
 
 | Case / AC | Steps | Expected result |
 | --- | --- | --- |
-| Content / AC1, AC7 | Compare every rendered string, title, metadata, URL and any asset/alt with the confirmed public inventory. Inspect source and hidden content as well. | Only approved facts and assets appear; no CV data, placeholder prose or unapproved contact details. |
+| Content / AC1, AC7 subset | Compare rendered identity, introduction, role/date/project/contribution fields, 32 skills, title and metadata with the CV professional sections and `specs/profile.md`. Inspect source and hidden content as well. | Only authorized professional facts appear. Exact month ranges, two roles in reverse chronology, five skill groups and no sample placeholders. No original CV, private contact payload, invented yearly lessons or unsupported metrics. |
 | Reading order / AC1, AC6 | Open `/`; inspect headings, landmarks and accessibility tree. | One H1; introduction → latest experience → earlier experience → skills → optional contacts. Role H3s and group H3s sit under the right H2. Nav is labeled; skill tags remain lists. |
 | Viewports / AC5 | Capture 360×800, 768×1024 and 1440×1000 at default text size. Check long organization names, dates, skill labels and URLs. | At 1440 px, introduction/latest role form the first 1.4:1 row and timeline/skills the second. Below 960 px, one column in DOM order. Header wraps; no horizontal document overflow, clipped controls or overlaps. |
 | Text resize / AC5 | In the browser, double text size at each viewport; inspect and capture. Also test browser zoom 200% and record resulting CSS viewport. | Text and controls grow/reflow, all content and focus remain usable. CSS root-font doubling is useful prototype evidence but does not replace browser text/zoom checks on React. |
@@ -59,7 +59,7 @@ was run for this design-only candidate. The final application cases above remain
 pending. Screenshots and the measurement report accompany the design handoff;
 the issue/PR records the full candidate SHA.
 
-## Local React draft verification
+## Local React verification
 
 Run `npm ci` and `npm run build` in both apps, then `npm test` in backend and
 frontend. Frontend tests start isolated dev/preview servers and close them when
@@ -97,7 +97,26 @@ script errors were recorded. `react-review.json` contains measurements and
 browser details; evidence is attached to the issue handoff, with the full tested
 head SHA in the PR metadata.
 
-Public-copy comparison, final navigation approval, AC1 project entry, project
-routes and screen-reader verification remain pending. The inherited design
+The original sample-draft run did not compare public content. For the current
+professional-content run, compare each field in `frontend/src/profile.js` with
+the original CV internally: page 1 identity/profile/two roles and page 2 technical
+skills. Normalize whitespace from PDF line wrapping and identity capitalization;
+retain source wording, dates, role order and all 32 skill labels. Record the
+comparison result in the PR and handoff without attaching the original CV.
+Browser regression checks also verify identity/title, date ranges, role order,
+six/latest and five/earlier contribution bullets, five skill groups and absence
+of placeholders and unrelated CV sections. Re-capture responsive/keyboard/zoom
+evidence with the real, longer content.
+
+Professional-content run: 63 source comparisons passed, covering identity,
+introduction/focus, both roles and exact month ranges, project/technology labels,
+11 contribution bullets, five group names and 32 skills. Both app builds and
+test commands exited 0 (frontend 7/7, backend 1/1). The same responsive, keyboard,
+history, backend-independence and native-zoom checks above passed with real copy;
+new screenshots and source-comparison JSON accompany the handoff. The original
+CV is not part of the evidence attachments or repository.
+
+Current employment facts, yearly lessons, final navigation approval, AC1 project
+entry, project routes and screen-reader verification remain pending. The inherited design
 colors preserve the prototype's calculated contrast ratios above; no new color
 palette is introduced. These draft checks do not declare AC1–AC8 fully accepted.

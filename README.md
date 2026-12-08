@@ -3,8 +3,10 @@
 Local foundation for the personal portfolio: React with JavaScript in `frontend/`
 and NestJS with TypeScript in `backend/`. See [MVP spec](specs/mvp.md),
 [acceptance checklist](specs/checklist.md), and [verification cases](tests/local-foundation.md).
-The local React draft renders the Engineering Journal profile at `/` with clearly
-marked sample content. Project APIs, database integration and hosting are separate work.
+The local React app renders the Engineering Journal profile at `/` using the
+owner-authorized professional content from his CV. The public data module is
+`frontend/src/profile.js`; the original CV is not included. Project APIs, database
+integration and hosting are separate work.
 
 The [profile design proposal](specs/profile.md),
 [interaction design](designs/UX/profile.md) and
@@ -12,10 +14,12 @@ The [profile design proposal](specs/profile.md),
 Open `designs/UI/profile.html` directly in a browser to review its responsive
 layout and keyboard interactions. This standalone preview contains marked sample
 content in the selected Engineering Journal direction: navy background, monospace
-labels and an asymmetric desktop grid that becomes one column on mobile. Final
-design, public copy and final navigation await confirmation. The React draft
-matches this preview and temporarily omits Projects/View projects. The project
-entry requirement remains pending; this draft is not ready for publication.
+labels and an asymmetric desktop grid that becomes one column on mobile. This
+HTML is a historical design reference. The React app uses real professional copy,
+two roles with their original date ranges and five technical skill groups.
+Final navigation still awaits confirmation: Projects/View projects remain
+temporarily omitted, and the project entry requirement is pending. The PR stays
+Draft for review; deployment is separate work.
 
 ## Prerequisites and installation
 
@@ -47,7 +51,7 @@ cd frontend
 npm run dev
 ```
 
-Open <http://127.0.0.1:5173> to review the sample profile. Use Profile, Experience
+Open <http://127.0.0.1:5173> to review the professional profile. Use Profile, Experience
 and Skills to navigate within the page, or Tab/Shift+Tab and Enter to check focus.
 The first Tab reveals Skip to content. The profile works without the backend.
 
@@ -139,6 +143,6 @@ backend requests, responsive layout, doubled root font, keyboard focus, hashes,
 history, forced colors and native Chromium tab zoom at 200%. A test-only local
 extension sets tab zoom; it is not part of the app. Screenshots and measurements
 are written to ignored `.local-check/profile/`. See [profile cases](tests/profile.md)
-for remaining public-content and screen-reader checks.
+for the source comparison, owner verification items and screen-reader checks.
 Test sources live in `tests/integration_test/`. These are local checks;
 no CI workflow is configured yet. Record results against the full PR head SHA.

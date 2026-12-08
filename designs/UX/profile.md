@@ -3,9 +3,9 @@
 Engineering Journal candidate, following Kiet's selected direction. Confirmation
 gates are in [the profile spec](../../specs/profile.md).
 Editable preview: [profile.html](../UI/profile.html). The headline and all bracketed
-text are sample content, with no personal facts. Review labels and the sample-copy
-notice also appear in the explicitly authorized local React draft. They must be
-replaced with approved content before public acceptance.
+text in that historical HTML are sample content, with no personal facts. React
+now uses owner-authorized professional copy from the CV, as recorded in the spec;
+the sample notice/headline and bracketed placeholders are removed.
 
 ## Reading order and structure
 
@@ -38,7 +38,7 @@ subject to the staged-navigation decision in the spec.
 | Reading width | Introduction maximum 44ch; grid cells use `minmax(0, ...)` so long text can wrap. |
 | Side padding | 1.25rem on small screens, 2rem from 48rem viewport width. |
 | Header | Name and always-visible section links; nav moves below the name below 60rem and wraps naturally. No hamburger. |
-| Type | `system-ui, sans-serif` for prose; `ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace` for section labels, navigation and dates. Body 1rem / 1.6; H1 fluid 3–5.75rem with deliberate two-line sample headline; no fixed text height. |
+| Type | `system-ui, sans-serif` for prose; `ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace` for section labels, navigation and dates. Body 1rem / 1.6; H1 fluid 3–5.75rem with natural wrapping of the sourced title; no fixed text height. |
 | Rhythm | 1rem mobile / 1.25rem desktop grid gutters; 1.5rem mobile / 2rem tablet panel padding; introduction 2.5rem padding on desktop. Square panel corners and fine separators. |
 | Colors | Canvas #101c27, surface #1b2b38, text #edf5fa, secondary #c5d3de, accent #a5e79c, decorative border #344956, skill-tag border #587080. |
 | Focus | 3px #a5e79c outline, 4px offset; reserved surrounding space, never clipped. |
