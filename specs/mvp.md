@@ -28,6 +28,15 @@ giới thiệu → kinh nghiệm → kỹ năng. [Thiết kế hồ sơ](profile
 bản mẫu mới và các quyết định còn mở. Lựa chọn phong cách chưa phê duyệt nội dung
 công khai hoặc phương án điều hướng tạm thời.
 
+Ngày 11/12/2026, Kiet yêu cầu nhận diện **chip và web**, ít chữ hơn và thêm
+chuyển động. Bản thiết kế mới ưu tiên avatar/chữ cái đầu cạnh tên, giới thiệu
+một câu và hai nhóm chuyên môn. Kinh nghiệm giữ timeline, mỗi vai trò hiện một
+đóng góp và mở chi tiết khi cần. Đường mạch PCB, chuyển động hữu hạn và phương
+án `prefers-reduced-motion` thay cho bố cục bản mẫu trước; thông tin nghề nghiệp
+đã được phép công khai ngày 08/12/2026. Xem [thiết kế hồ sơ](profile.md) và
+[handoff chuyển động/avatar](../designs/UI/motion.md). Bản React sẽ được Developer
+cập nhật sau bàn giao thiết kế; luồng upload avatar quản trị chưa nằm trong scope.
+
 Dùng các vùng header, nav, main, footer, một H1 mỗi trang và skip link đến main. Dùng liên kết để điều hướng và nút cho Retry. Tab và Shift+Tab theo thứ tự đọc, Enter mở liên kết, Enter hoặc Space kích hoạt nút. Focus nhìn thấy rõ, không bị che hoặc kẹt. Đề xuất tương phản chữ thường từ 4.5:1 và vùng nhấn chính từ 44 × 44 px.
 
 | Trạng thái | Hành vi đề xuất |

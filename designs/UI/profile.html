@@ -3,161 +3,171 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Engineering journal — sample profile design</title>
+  <title>Huynh Tuan Kiet — chip &amp; web design preview</title>
+  <meta name="robots" content="noindex, nofollow">
   <style>
     :root {
       color-scheme: dark;
-      --canvas: #101c27; --surface: #1b2b38; --ink: #edf5fa;
-      --muted: #c5d3de; --accent: #a5e79c; --line: #344956;
+      --canvas: #0b151c; --panel: #12232d; --panel-raised: #192e39;
+      --ink: #edf5fa; --muted: #b2c6d0; --accent: #a5e79c;
+      --cyan: #8bd9ed; --border: #34515e;
       --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-      font-family: system-ui, sans-serif; color: var(--ink); background: var(--canvas); line-height: 1.6;
+      font-family: system-ui, sans-serif; line-height: 1.6;
+      background: var(--canvas); color: var(--ink);
     }
     * { box-sizing: border-box; }
     body { margin: 0; }
-    a { color: var(--accent); text-underline-offset: .25em; }
+    button, input { font: inherit; }
+    a { color: var(--accent); text-underline-offset: .3em; }
     a:hover { text-decoration-thickness: 2px; }
     :focus-visible, [tabindex="-1"]:focus { outline: 3px solid var(--accent); outline-offset: 4px; }
-    .skip { position: absolute; left: 1.25rem; top: .75rem; padding: .75rem 1rem; background: var(--canvas); z-index: 2; transform: translateY(-200%); }
+    .skip { position: absolute; top: .75rem; left: 1.25rem; padding: .75rem 1rem; z-index: 5; background: var(--panel); transform: translateY(-200%); }
     .skip:focus { transform: none; }
-    .review { margin: 0; padding: .65rem 1.25rem; background: var(--surface); color: var(--muted); font: .75rem/1.6 var(--mono); text-align: center; }
-    .shell { width: 100%; max-width: 70rem; margin-inline: auto; padding-inline: 1.25rem; }
-    header { padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
-    .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; }
-    .brand { display: flex; align-items: center; gap: .75rem; margin: 0; font-weight: 650; overflow-wrap: anywhere; }
-    .brand-mark { color: var(--accent); font: 1.25rem/1 var(--mono); }
-    nav { display: flex; flex-wrap: wrap; gap: .25rem .5rem; }
-    nav a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; padding: .5rem .75rem; font: .8125rem/1.6 var(--mono); text-decoration: none; overflow-wrap: anywhere; }
+    .shell { max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+    .mono { font-family: var(--mono); }
+    .preview-note { margin: 0; padding: .5rem 1.25rem; text-align: center; background: var(--panel); color: var(--muted); font: .6875rem/1.6 var(--mono); }
+    header { border-bottom: 1px solid var(--border); }
+    .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding-block: 1rem; }
+    .brand { display: flex; gap: .75rem; align-items: center; margin: 0; font: .875rem/1.6 var(--mono); }
+    .brand-mark { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--accent); color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: .25rem; }
+    nav a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; padding: .5rem .75rem; font: .8125rem/1.6 var(--mono); text-decoration: none; }
     nav a:hover, nav a:focus-visible { text-decoration: underline; }
     main { padding-block: 2rem 4rem; }
-    .journal-label { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; margin-bottom: 1.5rem; }
-    .mono { font: .75rem/1.6 var(--mono); letter-spacing: .065em; text-transform: uppercase; }
-    .journal-label p { margin: 0; color: var(--muted); }
-    .journal { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-    .journal > * { min-width: 0; }
-    .panel { padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); }
-    .hero { display: flex; flex-direction: column; align-items: flex-start; padding: 1.75rem 1.5rem; background: transparent; border-top: 3px solid var(--accent); }
-    .eyebrow { margin: 0 0 2rem; color: var(--accent); }
-    h1 { margin: 0 0 1.5rem; font-size: clamp(3rem, 6.5vw, 5.75rem); line-height: 1.02; letter-spacing: -.055em; font-weight: 600; overflow-wrap: anywhere; }
-    .accent { color: var(--accent); }
-    .intro { max-width: 44ch; font-size: 1.0625rem; color: var(--muted); margin: 0 0 2.5rem; }
-    .hero-note { margin: auto 0 0; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); width: 100%; }
-    h2 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -.025em; margin: 0 0 1.5rem; scroll-margin-top: 1.5rem; }
-    h3 { font-size: 1.125rem; line-height: 1.4; margin: 0 0 .5rem; }
-    .section-label { margin: 0 0 .75rem; color: var(--accent); }
-    .recent { border-top: 3px solid var(--accent); }
-    .recent .period { margin-block: 2rem 1rem; }
-    .organization, .period { margin: 0; color: var(--muted); }
-    .period { font: .75rem/1.6 var(--mono); }
-    .entry { position: relative; padding: 0 0 2rem 1.5rem; border-left: 1px solid var(--line); }
-    .entry:last-child { padding-bottom: 0; }
-    .entry::before { content: ""; position: absolute; width: .5rem; height: .5rem; top: .35rem; left: -.3rem; background: var(--accent); }
-    .entry .period { margin-bottom: .75rem; }
-    ul { margin: 1rem 0 0; padding-left: 1.25rem; }
-    li + li { margin-top: .5rem; }
-    .contributions { color: var(--muted); }
-    .skill-group { padding-block: 1.25rem; border-top: 1px solid var(--line); }
-    .skill-group:last-child { padding-bottom: 0; }
-    .skill-group h3 { font: .8125rem/1.6 var(--mono); color: var(--accent); }
-    .skills { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 0; padding: 0; list-style: none; }
-    .skills li { margin: 0; padding: .25rem .625rem; border: 1px solid #587080; font-size: .875rem; color: var(--ink); }
-    p, li, h2, h3 { overflow-wrap: anywhere; }
-    footer { padding-block: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font: .75rem/1.6 var(--mono); }
+    .hero { position: relative; isolation: isolate; border: 1px solid var(--border); border-top: 2px solid var(--accent); padding: 1.5rem; background: var(--panel); }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .23; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 2rem 2rem; }
+    .eyebrow { margin: 0 0 1.5rem; font: .75rem/1.6 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    .hero-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: center; }
+    .identity { display: flex; align-items: center; gap: 1.25rem; min-width: 0; }
+    .avatar { flex: 0 0 auto; display: grid; place-items: center; position: relative; width: 4.5rem; height: 4.5rem; background: var(--canvas); border: 1px solid var(--accent); box-shadow: 5px 5px 0 var(--border); color: var(--accent); font: 1.375rem/1 var(--mono); }
+    .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .sr-role { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    [hidden] { display: none !important; }
+    .name-wrap { min-width: 0; }
+    .role-label { margin: 0 0 .5rem; color: var(--muted); font: .75rem/1.5 var(--mono); }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.75rem); line-height: 1.08; letter-spacing: -.045em; font-weight: 600; margin: 0; }
+    .intro { max-width: 46ch; margin: 1.75rem 0 0; color: var(--muted); font-size: 1.125rem; }
+    .hero-action { display: inline-flex; align-items: center; gap: 1.5rem; min-height: 44px; padding-block: .625rem; margin-top: 1.25rem; font: .875rem/1.5 var(--mono); }
+    .circuit { position: absolute; top: 1rem; right: 1rem; z-index: -1; width: 15rem; opacity: .14; pointer-events: none; color: var(--cyan); }
+    .track { fill: none; stroke: var(--border); stroke-width: 1.5; }
+    .signal { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 1; animation: trace-in 1600ms cubic-bezier(.22,.61,.36,1) both; }
+    .signal.blue { stroke: var(--cyan); animation-delay: 120ms; }
+    .node { fill: var(--canvas); stroke: var(--accent); stroke-width: 2; }
+    @keyframes trace-in { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    .expertise { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; margin-top: 2rem; }
+    .specialism { padding: 1.25rem; background: var(--canvas); border: 1px solid var(--border); }
+    .specialism p { margin: 0; }
+    .specialism .label { color: var(--accent); font: .6875rem/1.6 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .specialism h2 { margin: .75rem 0 .5rem; font-size: 1.125rem; letter-spacing: -.015em; }
+    .specialism .stack { color: var(--muted); font: .8125rem/1.6 var(--mono); }
+    .specialism .portfolio-stack { color: var(--muted); font-size: .8125rem; margin-top: .5rem; }
+    .content-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; margin-top: 3rem; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-bottom: 1.5rem; }
+    .section-head h2 { margin: 0; font-size: 1.5rem; font-weight: 600; letter-spacing: -.025em; scroll-margin-top: 1.5rem; }
+    .section-head p { margin: 0; color: var(--muted); font: .6875rem/1.6 var(--mono); }
+    .timeline { padding: 0; margin: 0; list-style: none; }
+    .milestone { position: relative; padding: 0 0 1.5rem 1.25rem; border-left: 1px solid var(--border); }
+    .milestone:last-child { padding-bottom: 0; }
+    .marker { position: absolute; top: 1.65rem; left: -.3rem; width: .5rem; height: .5rem; background: var(--accent); box-shadow: 0 0 0 4px var(--canvas); }
+    .entry { border: 1px solid var(--border); padding: 1.25rem; background: var(--panel); }
+    .period { margin: 0 0 .75rem; font: .75rem/1.6 var(--mono); color: var(--accent); }
+    h3 { margin: 0 0 .5rem; font-size: 1.0625rem; line-height: 1.4; }
+    .organization { margin: 0; color: var(--muted); font-size: .875rem; }
+    .highlight { margin: 1rem 0; color: var(--ink); font-size: .9375rem; }
+    details { border-top: 1px solid var(--border); }
+    summary { cursor: pointer; min-height: 44px; padding: .75rem .25rem; font: .8125rem/1.6 var(--mono); color: var(--cyan); }
+    summary::marker { color: var(--accent); }
+    summary:hover { text-decoration: underline; text-underline-offset: .3em; }
+    .details-body { color: var(--muted); font-size: .9375rem; padding: .25rem 0 .75rem; }
+    .details-body p { margin: .5rem 0 1rem; }
+    .details-body ul { margin: .75rem 0; padding-left: 1.25rem; }
+    .details-body li + li { margin-top: .75rem; }
+    details[open] > .details-body { animation: details-in 180ms ease-out; }
+    @keyframes details-in { from { opacity: .65; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    .skills-panel { padding: .25rem 1.25rem; background: var(--panel); border: 1px solid var(--border); }
+    .skills-panel details:first-child { border-top: 0; }
+    .skills-panel summary { padding-block: 1rem; color: var(--ink); }
+    .skill-list { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: .25rem 0 1rem; margin: 0; }
+    .skill-list li { padding: .25rem .5rem; border: 1px solid var(--border); color: var(--muted); font-size: .8125rem; }
+    footer { border-top: 1px solid var(--border); padding-block: 1.25rem; color: var(--muted); font: .75rem/1.6 var(--mono); }
     footer p { margin: 0; }
-    @media (max-width: 59.999rem) {
-      nav { width: 100%; }
-      nav a:first-child { padding-left: 0; }
-    }
-    @media (min-width: 48rem) {
-      .shell { padding-inline: 2rem; }
-      .panel { padding: 2rem; }
-      .hero { padding: 2rem; }
-    }
-    @media (min-width: 60rem) {
-      main { padding-block: 2.5rem 5rem; }
-      .journal { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.25rem; }
-      .hero { padding: 2.5rem; }
-    }
-    @media (forced-colors: active) {
-      :focus-visible, [tabindex="-1"]:focus { outline-color: Highlight; }
-    }
+    .preview-controls { margin-top: 2rem; padding: 1rem; border: 1px dashed var(--border); color: var(--muted); font-size: .8125rem; }
+    .preview-controls p { margin: 0 0 .75rem; }
+    .preview-controls button { min-height: 44px; padding: .5rem 1rem; border: 1px solid var(--border); color: var(--accent); background: var(--canvas); cursor: pointer; }
+    .preview-controls button:disabled { color: var(--muted); cursor: default; }
+    p, h1, h2, h3, li, a, summary, button { overflow-wrap: anywhere; }
+    @media (max-width: 47.999rem) { nav { width: 100%; } nav a:first-child { padding-left: 0; } }
+    @media (min-width: 48rem) { .shell { padding-inline: 2rem; } .hero { padding: 2rem; } .expertise { grid-template-columns: repeat(2, minmax(0, 1fr)); } .identity { gap: 1.5rem; } .avatar { width: 6rem; height: 6rem; font-size: 1.75rem; } }
+    @media (min-width: 64rem) { main { padding-top: 2.5rem; } .hero { padding: 2.5rem; } .hero-top { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 1.5rem; } .circuit { position: static; z-index: auto; width: 100%; max-width: 21rem; opacity: 1; justify-self: center; } .content-grid { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); } }
+    @media (max-width: 25rem) { .hero, .entry { padding: 1rem; } .identity { gap: .875rem; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } .signal { stroke-dashoffset: 0; } }
+    @media (forced-colors: active) { :focus-visible, [tabindex="-1"]:focus { outline-color: Highlight; } .hero::before { display: none; } .marker { background: Highlight; } .signal, .node { stroke: CanvasText; } }
   </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <p class="review">Design study / Engineering journal / Sample content only</p>
-  <header>
-    <div class="shell header-inner">
-      <p class="brand"><span class="brand-mark" aria-hidden="true">[ / ]</span><span>[Display name]</span></p>
-      <nav aria-label="Primary">
-        <a href="#main">Profile</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-      </nav>
-    </div>
-  </header>
+  <p class="preview-note">Design preview / Chip × web / Verified professional content</p>
+  <header><div class="shell header-inner">
+    <p class="brand"><span class="brand-mark" aria-hidden="true">K/</span><span>Kiet / engineer</span></p>
+    <nav aria-label="Primary"><a href="#main">Profile</a><a href="#experience">Experience</a><a href="#skills">Skills</a></nav>
+  </div></header>
   <main class="shell" id="main" tabindex="-1">
-    <div class="journal-label mono"><p>Portfolio / Engineering journal</p><p>Layout study — B</p></div>
-    <div class="journal">
-      <section class="hero panel" aria-labelledby="profile-title">
-        <p class="eyebrow mono">00 / Profile</p>
-        <h1 id="profile-title">Building<br>with intent<span class="accent">.</span></h1>
-        <p class="intro">[A short introduction to the work and the thinking behind it. Replace this sample with the approved public introduction.]</p>
-        <p class="hero-note mono">Sample headline / Public copy to be confirmed</p>
-      </section>
-      <section class="recent panel" aria-labelledby="experience">
-        <p class="section-label mono">01 / Experience</p>
-        <h2 id="experience" tabindex="-1">Latest experience</h2>
-        <p class="period">[Start date] — [End date]</p>
-        <h3>[Most recent role]</h3>
-        <p class="organization">[Organization]</p>
-        <ul class="contributions">
-          <li>[A contribution that explains the work, its scope and why it mattered.]</li>
-          <li>[An approved outcome or responsibility.]</li>
-        </ul>
-      </section>
-      <section class="timeline panel" aria-labelledby="earlier">
-        <p class="section-label mono">02 / Track record</p>
-        <h2 id="earlier">Earlier experience</h2>
-        <article class="entry">
-          <p class="period">[Start date] — [End date]</p>
-          <h3>[Previous role]</h3>
-          <p class="organization">[Organization with a longer display name]</p>
-          <ul class="contributions"><li>[A concise description of responsibilities and contribution.]</li></ul>
-        </article>
-        <article class="entry">
-          <p class="period">[Start date] — [End date]</p>
-          <h3>[Earlier role]</h3>
-          <p class="organization">[Organization]</p>
-          <ul class="contributions"><li>[An earlier contribution. Entry count and wording are sample content.]</li></ul>
-        </article>
-      </section>
-      <section class="toolkit panel" aria-labelledby="skills">
-        <p class="section-label mono">03 / Toolkit</p>
-        <h2 id="skills" tabindex="-1">Skills</h2>
-        <div class="skill-group">
-          <h3>[Skill group]</h3>
-          <ul class="skills" role="list"><li>[Skill one]</li><li>[Skill two]</li><li>[Skill three]</li></ul>
+    <section class="hero" aria-labelledby="profile-title">
+      <p class="eyebrow">Systems thinking. Software craft.</p>
+      <div class="hero-top">
+        <div>
+          <div class="identity">
+            <div class="avatar" aria-hidden="true"><span>HK</span><img id="avatar-image" hidden alt=""></div>
+            <div class="name-wrap"><p class="role-label">Software Engineer</p><h1 id="profile-title">Huynh Tuan Kiet</h1></div>
+          </div>
+          <p class="intro">Embedded software and engineering tools, built with C/C++.</p>
+          <a class="hero-action" href="#experience">Explore experience <span aria-hidden="true">↘</span></a>
         </div>
-        <div class="skill-group">
-          <h3>[Another skill group]</h3>
-          <ul class="skills" role="list"><li>[Skill one]</li><li>[Skill with a longer label]</li></ul>
-        </div>
-        <div class="skill-group">
-          <h3>[Practice group]</h3>
-          <ul class="skills" role="list"><li>[Practice one]</li><li>[Practice two]</li></ul>
-        </div>
-      </section>
+        <svg class="circuit" viewBox="0 0 420 320" aria-hidden="true" focusable="false">
+          <defs><pattern id="pcb-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#34515e"/></pattern></defs>
+          <rect width="420" height="320" fill="url(#pcb-grid)"/>
+          <g class="track"><path d="M30 55H105L150 100H188V120M20 150H95L125 180H164M55 280H110L160 230V200M390 60H305L260 105H230V120M400 160H310L285 185H256M370 270H315L270 225H235V200"/><path d="M210 20V120M210 200V300M10 110H80L115 75H170M410 220H335L295 260H250"/></g>
+          <g><path class="signal" pathLength="1" d="M30 55H105L150 100H188V120"/><path class="signal blue" pathLength="1" d="M400 160H310L285 185H256"/><path class="signal" pathLength="1" d="M55 280H110L160 230V200"/><path class="signal blue" pathLength="1" d="M390 60H305L260 105H230V120"/></g>
+          <g class="node"><circle cx="30" cy="55" r="4"/><circle cx="400" cy="160" r="4"/><circle cx="55" cy="280" r="4"/><circle cx="390" cy="60" r="4"/></g>
+          <rect x="156" y="112" width="108" height="96" rx="7" fill="#0b151c" stroke="#a5e79c" stroke-width="2"/>
+          <rect x="165" y="121" width="90" height="78" rx="2" fill="#192e39" stroke="#34515e"/>
+          <g stroke="#8bd9ed" stroke-width="3"><path d="M176 102V112M192 102V112M208 102V112M224 102V112M240 102V112M176 208V218M192 208V218M208 208V218M224 208V218M240 208V218M146 132H156M146 148H156M146 164H156M146 180H156M264 132H274M264 148H274M264 164H274M264 180H274"/></g>
+          <text x="210" y="155" text-anchor="middle" fill="#edf5fa" font-family="Consolas,monospace" font-size="19">C / C++</text>
+          <text x="210" y="177" text-anchor="middle" fill="#8bd9ed" font-family="Consolas,monospace" font-size="11">SYSTEMS ↔ WEB</text>
+        </svg>
+      </div>
+      <div class="expertise">
+        <section class="specialism" aria-labelledby="chip-focus"><p class="label">01 / Chip &amp; systems</p><h2 id="chip-focus">Embedded software</h2><p class="stack">ARM GIC · C/C++ · SCP · Linux</p></section>
+        <section class="specialism" aria-labelledby="web-focus"><p class="label">02 / Software &amp; web</p><h2 id="web-focus">Engineering tools &amp; web</h2><p class="stack">C++ tools · Python · TCP/IP</p><p class="portfolio-stack">This portfolio: React + NestJS</p></section>
+      </div>
+    </section>
+    <div class="content-grid">
+      <section aria-labelledby="experience"><div class="section-head"><h2 id="experience" tabindex="-1">Experience</h2><p>2024 — Present</p></div><ol class="timeline" role="list"><li class="milestone"><span class="marker" aria-hidden="true"></span><article class="entry" aria-labelledby="role-ban-vien"><p class="period"><time datetime="2026-05">May 2026</time> — Present</p><h3 id="role-ban-vien">Embedded Software Engineer</h3><p class="organization">Ban Vien Corporation (Onsite at Renesas)</p><p class="highlight">Investigate ARM Generic Interrupt Controller (GIC) architecture and its multi-view and multi-chip configurations for the System Control Processor (SCP) platform.</p><details class="role-details"><summary>Details · 5 more contributions<span class="sr-role"> / Ban Vien Corporation (Onsite at Renesas)</span></summary><div class="details-body"><p><strong>Project:</strong> System Control Processor (SCP)</p><p><strong>Technologies:</strong> C/C++, ARM GIC, Bootloader, Linux, Cantata, Generative AI</p><ul><li>Analyze differences in GIC operation between single-die and dual-die configurations, with attention to interrupt routing and cross-die interrupt behavior.</li><li>Implement GIC configuration in the bootloader to support the platform boot and interrupt-initialization sequence.</li><li>Collaborate with IPL, Linux, and BSP teams to investigate and resolve interrupt-related issues, including inter-die interrupt delivery.</li><li>Develop and execute Unit Tests for SCP source code using the Cantata Unit Testing tool.</li><li>Apply Generative AI to support creation of Unit Test specifications and test applications during the Unit Test workflow.</li></ul></div></details></article></li>
+<li class="milestone"><span class="marker" aria-hidden="true"></span><article class="entry" aria-labelledby="role-terralogic"><p class="period"><time datetime="2024-06">Jun 2024</time> — <time datetime="2026-05">May 2026</time></p><h3 id="role-terralogic">C++ Developer</h3><p class="organization">TerraLogic Inc.</p><p class="highlight">Developed and maintained C++ modules for internal Network-on-Chip (NoC) engineering tools in a Linux-based environment.</p><details class="role-details"><summary>Details · 4 more contributions<span class="sr-role"> / TerraLogic Inc.</span></summary><div class="details-body"><p><strong>Project:</strong> Network-on-Chip (NoC) Development Tools</p><p><strong>Technologies:</strong> C++, Qt, Python, Tcl, Linux, Shell scripting</p><ul><li>Investigated, reproduced, and resolved issues in a large C++ codebase through structured debugging and fix validation.</li><li>Built Python and shell-based automation utilities to streamline internal testing and validation workflows.</li><li>Integrated TCP socket communication using Tcl for command exchange between console clients and server-side components.</li><li>Contributed to tool validation and internal testing processes to maintain reliable software behavior.</li></ul></div></details></article></li></ol></section>
+      <section aria-labelledby="skills"><div class="section-head"><h2 id="skills" tabindex="-1">Toolkit</h2><p>32 skills / 5 groups</p></div><div class="skills-panel"><details class="skill-details"><summary>Programming · 6</summary><div class="details-body"><ul class="skill-list" role="list"><li>C</li><li>C++</li><li>Python</li><li>C#</li><li>Tcl</li><li>Shell scripting</li></ul></div></details>
+<details class="skill-details"><summary>Embedded &amp; System · 6</summary><div class="details-body"><ul class="skill-list" role="list"><li>ARM GIC</li><li>bootloader configuration</li><li>System Control Processor (SCP)</li><li>STM32</li><li>STM32CubeMX</li><li>Keil C</li></ul></div></details>
+<details class="skill-details"><summary>Protocols · 4</summary><div class="details-body"><ul class="skill-list" role="list"><li>UART</li><li>I2C</li><li>UDP</li><li>TCP/IP sockets</li></ul></div></details>
+<details class="skill-details"><summary>Testing &amp; Quality · 7</summary><div class="details-body"><ul class="skill-list" role="list"><li>Cantata</li><li>Unit Testing</li><li>test specification</li><li>test application</li><li>software validation</li><li>debugging</li><li>root-cause analysis</li></ul></div></details>
+<details class="skill-details"><summary>Tools · 9</summary><div class="details-body"><ul class="skill-list" role="list"><li>Linux</li><li>Qt</li><li>Git</li><li>SVN</li><li>Visual Studio</li><li>Visual Studio Code</li><li>MATLAB</li><li>Proteus</li><li>PyCharm</li></ul></div></details></div></section>
     </div>
+    <aside class="preview-controls" aria-label="Design preview controls"><p>Preview only · Motion has a static alternative when reduced motion is enabled.</p><button id="replay" type="button">Replay intro motion</button></aside>
   </main>
-  <footer><div class="shell"><p>End of sample profile / Images &amp; contact omitted</p></div></footer>
+  <footer><div class="shell"><p>Huynh Tuan Kiet / Embedded systems &amp; software</p></div></footer>
   <script>
+    // Preview configuration; React will read the corresponding profile.avatar field.
+    const avatar = { src: '' };
+    const avatarImage = document.getElementById('avatar-image');
+    avatarImage.addEventListener('load', () => { avatarImage.hidden = false; });
+    avatarImage.addEventListener('error', () => { avatarImage.hidden = true; });
+    if (avatar.src) avatarImage.src = avatar.src;
+
     function focusSection(hash) {
       const target = document.getElementById((hash || '#main').slice(1));
       if (!target) return;
       target.focus({ preventScroll: true });
       target.scrollIntoView({ block: 'start' });
     }
-    document.addEventListener('click', (event) => {
+    document.addEventListener('click', event => {
       const link = event.target.closest('a[href^="#"]');
       if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -167,6 +177,32 @@
     window.addEventListener('popstate', () => focusSection(location.hash));
     window.addEventListener('hashchange', () => focusSection(location.hash));
     if (location.hash) focusSection(location.hash);
+
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const replay = document.getElementById('replay');
+    const animatedMilestones = new WeakSet();
+    function revealMilestone(element) {
+      if (reduced.matches || animatedMilestones.has(element) || !element.animate) return;
+      animatedMilestones.add(element);
+      element.animate([{ opacity: .65, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.22,.61,.36,1)' });
+    }
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) if (entry.isIntersecting) { revealMilestone(entry.target); observer.unobserve(entry.target); }
+      }, { threshold: .2 });
+      document.querySelectorAll('.milestone').forEach(element => observer.observe(element));
+    }
+    function applyMotionPreference() {
+      replay.disabled = reduced.matches;
+      if (reduced.matches) document.getAnimations().forEach(animation => animation.cancel());
+    }
+    reduced.addEventListener('change', applyMotionPreference);
+    applyMotionPreference();
+    replay.addEventListener('click', () => {
+      if (reduced.matches) return;
+      focusSection('#main');
+      document.querySelectorAll('.signal').forEach(path => path.getAnimations().forEach(animation => { animation.cancel(); animation.play(); }));
+    });
   </script>
 </body>
 </html>

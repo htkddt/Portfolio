@@ -1,95 +1,94 @@
-# Profile interaction design
+# Chip and web profile interaction design
 
-Engineering Journal candidate, following Kiet's selected direction. Confirmation
-gates are in [the profile spec](../../specs/profile.md).
-Editable preview: [profile.html](../UI/profile.html). The headline and all bracketed
-text in that historical HTML are sample content, with no personal facts. React
-now uses owner-authorized professional copy from the CV, as recorded in the spec;
-the sample notice/headline and bracketed placeholders are removed.
+Current design revision: 11 December 2026. This direction responds to Kiet's
+request for a sharper identity, less visible prose, more motion and an avatar.
+It supersedes the earlier Engineering Journal composition in the standalone
+[preview](../UI/profile.html). The React app still has the previous design;
+Developer will port this revision on the same branch and PR.
 
-## Reading order and structure
+Professional facts come from the verified `frontend/src/profile.js` at the
+content handoff. All two roles, exact month ranges, 11 contributions and 32
+skills are retained. The shortened introduction is a synthesis of that content.
+React/NestJS describe this portfolio's stack, not a newly claimed employment
+history. See [specification](../../specs/profile.md) and
+[motion/avatar handoff](../UI/motion.md).
 
-1. A skip link, revealed on focus, targets `main#main` with `tabindex="-1"`.
-2. Header: approved display name as plain text and a labeled primary navigation.
-   Candidate links: Profile → `#main`, Experience → `#experience`, Skills → `#skills`.
-3. Main: an introduction panel with one H1 headline and short introduction; the
-   approved name appears in the header. Keep introduction text within 44ch.
-4. Experience: Latest experience H2 in a dedicated card, then Earlier experience
-   H2 with a timeline of previous roles. The latest role is not duplicated in the
-   timeline. Roles remain in the approved reverse chronological order. Each entry
-   has an H3 role, organization, date range and contribution bullets.
-5. Skills: H2, then H3 group names and ordinary lists. No proficiency meters or
-   unsupported ranking claims.
-6. Footer: approved contact links when provided. Omit the contact region entirely
-   when absent; do not render dummy buttons, social icons or an empty heading.
+## Reading and visual order
 
-Use real anchors for navigation, no positive tabindex and no nested controls.
-No sticky header, menu overlay, carousels or automatic animation is needed.
-The full MVP navigation is restored only after its real route is available,
-subject to the staged-navigation decision in the spec.
+1. Skip to content → header name/mark and Profile, Experience, Skills links.
+2. Hero: initials/avatar beside the H1 name, Software Engineer label, a single
+   introduction sentence and Explore experience anchor.
+3. Two compact expertise groups: embedded software (ARM GIC, C/C++, SCP, Linux)
+   and engineering tools/web (C++ tools, Python, TCP/IP). React + NestJS is
+   explicitly labeled as the portfolio stack.
+4. Experience H2: newest role first, then earlier role. Each has exact dates,
+   role, organization and its first sourced contribution visible by default.
+5. A native details/summary per role exposes project, technologies and remaining
+   contributions. Neither the role nor its first contribution is duplicated.
+6. Toolkit H2: five original skill groups as native disclosures. Their original
+   labels and counts remain visible; opening a group shows all its skill labels.
+7. Footer. Review-only notice and replay control belong to the prototype and
+   must not become public application content.
 
-## Responsive and visual rules
+No invented annual milestones, metrics, proficiency levels or employer web
+claims. Dates remain May 2026–Present and Jun 2024–May 2026. Choosing the first
+existing contribution as the highlight is a presentation decision, not new copy.
+
+## Responsive composition
 
 | Property | Candidate |
 | --- | --- |
-| Outer container | Centered; maximum 70rem (1120 px at default size), includes side padding. |
-| Desktop composition | From 60rem (960 px at default font size), two grid columns in ratio 1.4:1. First row: main introduction / latest experience; second row: earlier experience / skills. Each row sizes to content. |
-| Mobile/tablet composition | Below 60rem, one column: introduction → latest experience → earlier experience → skills. No CSS reordering or duplicated content. |
-| Reading width | Introduction maximum 44ch; grid cells use `minmax(0, ...)` so long text can wrap. |
-| Side padding | 1.25rem on small screens, 2rem from 48rem viewport width. |
-| Header | Name and always-visible section links; nav moves below the name below 60rem and wraps naturally. No hamburger. |
-| Type | `system-ui, sans-serif` for prose; `ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace` for section labels, navigation and dates. Body 1rem / 1.6; H1 fluid 3–5.75rem with natural wrapping of the sourced title; no fixed text height. |
-| Rhythm | 1rem mobile / 1.25rem desktop grid gutters; 1.5rem mobile / 2rem tablet panel padding; introduction 2.5rem padding on desktop. Square panel corners and fine separators. |
-| Colors | Canvas #101c27, surface #1b2b38, text #edf5fa, secondary #c5d3de, accent #a5e79c, decorative border #344956, skill-tag border #587080. |
-| Focus | 3px #a5e79c outline, 4px offset; reserved surrounding space, never clipped. |
-| Links | Underlined in body; navigation has underline on hover/focus; do not rely on color alone. |
-| Targets | Navigation/contact controls at least 44 × 44 CSS px, with wrapping labels. |
-| Overflow | Flex children may shrink; long public words and URLs wrap; no line clamp. |
+| Container | Maximum 76rem, with 1.25rem side padding below 48rem and 2rem above. |
+| Hero desktop | From 64rem (1024 CSS px), identity/prose and decorative chip illustration use 1.75:1 columns. Expertise groups sit in two equal columns underneath. |
+| Body desktop | Experience / toolkit columns at 1.65:1. Timeline order is unchanged. |
+| Mobile/tablet | Below 64rem, hero and body use one reading column; PCB artwork becomes a faint, absolutely positioned decorative layer. Expertise groups stack below 48rem. |
+| Avatar | 4.5rem small / 6rem from 48rem, square crop beside name, initials visible until an image loads. No reserved full-width portrait panel. |
+| Type | System sans-serif prose, monospace labels/dates/navigation. H1 fluid 2–3.75rem. No fixed text heights or line clamps. |
+| Palette | Canvas #0b151c; panel #12232d; raised/chip #192e39; text #edf5fa; secondary #b2c6d0; green #a5e79c; cyan #8bd9ed; decorative line #34515e. |
+| Focus | 3px green outline, 4px offset, never clipped; system Highlight in forced colors. |
+| Targets | Navigation, Explore experience, disclosure summaries and preview controls at least 44px high and 44px wide. |
 
-At 360/768/1440 CSS px and at 200% text size, preserve DOM order, readable text
-and every action. At browser zoom, use available CSS viewport width without fixed
-heights or transforms. Border colors are decorative; text and focus carry meaning.
-Keep system colors in forced-color mode and avoid removing outlines.
+At 360/768/1440 CSS px, doubled text and 200% browser zoom, retain wrapping,
+DOM order, readable summaries and all content. Extra prose appears only on
+request. An expanded role grows naturally and pushes later content down without
+overlays or internal scrolling. Expanded groups never make skill tags interactive.
 
-The asymmetric grid gives the introduction priority while keeping the newest role
-in view. Monospace section numbers, timeline markers and square skill tags carry
-the journal direction without a fake terminal, invented metrics or status claims.
-The timeline line, dots and brand mark are decorative. Skill tags are ordinary
-list items, not buttons; explicit list roles preserve semantics when bullets are
-removed. Only the existing section links enter the Tab sequence. Keep the latest
-and earlier experience in DOM order when turning the candidate into React.
+## Keyboard and disclosures
 
-## Keyboard and focus
+First Tab reveals Skip to content. Enter focuses main and bypasses the header.
+Without activating Skip, forward order is header Profile → Experience → Skills
+→ Explore experience → newest role summary → earlier role summary → the five
+skill summaries → prototype replay. Shift+Tab reverses the same order.
 
-On initial load, do not move focus. The first Tab reveals Skip to content;
-Enter focuses main and scrolls to the introduction, bypassing header navigation;
-the next Tab reaches the next interactive element after main's start (approved
-contact links, if present). Without activating Skip, Tab reaches the header links
-in DOM order, then approved contact links. Shift+Tab reverses that sequence.
+Role/group summaries are native controls: Enter and Space toggle them, focus
+stays on the summary, and the browser exposes expanded/collapsed state. Several
+items may stay open. They do not write history or move focus into prose; closing
+restores compact content immediately. No custom button inside summary, manual
+ARIA state, tab trap or hidden focusable children. With JavaScript disabled,
+native disclosures and anchor destinations still work; content is never gated
+on animation or IntersectionObserver.
 
-Activating Profile focuses main; Experience and Skills focus their respective
-H2 targets (each `tabindex="-1"`) and scroll them into view. The focused target
-keeps a visible outline. The prototype uses a small anchor handler to demonstrate
-this; React must implement and verify the same behavior, including direct hash
-entry and history navigation. On direct hash entry or Back/Forward, focus the
-matching target when the hash is valid; an empty hash returns to main. Avoid
-duplicating history entries when reactivating the current hash.
+Profile targets main; Experience targets its H2; Skills targets Toolkit H2. Main
+and H2 targets have tabindex -1 and visible focus. Direct hashes, reload,
+Back/Forward and reactivation use the existing focus/history contract. No automatic
+focus on initial load without a hash, and no positive tabindex.
 
-Do not give headings ordinary Tab stops. Do not set `aria-current="page"` on
-every section anchor; these are sections of one page. Project route navigation,
-when introduced, follows the MVP's route-heading focus behavior and Back contract.
+## Avatar and motion states
 
-## States
+Empty or invalid image source: show HK initials. Valid source: cover-crop the
+image in the same frame with no layout shift. A delayed image keeps initials
+until load. The avatar is redundant with the adjacent H1, so the entire visual
+is decorative and omitted from the accessibility tree. Image upload/admin flows
+are outside this design; the documented React contract is a single profile.avatar
+configuration field. Do not invent a public edit/upload button.
 
-| State | Visible and interaction behavior |
-| --- | --- |
-| Approved static profile | Render its complete content immediately. No profile spinner, skeleton, Retry or health status. Backend failure must not hide it. |
-| Missing required copy | Design preview uses explicit placeholders. Public implementation cannot be accepted until introduction, experience and skills are approved; do not publish placeholders or fabricate entries. |
-| Contact/image absent | Remove that optional region with no reserved blank box or broken image. Required reading order is unchanged. |
-| Approved image later added | Confirm file/rights/alt first. Content image has descriptive alt; decorative image has empty alt. Constrain width and preserve aspect ratio without pushing text off screen. |
-| Project route unavailable | Under the proposed staged decision, omit both Projects and View projects. No `href="#"`, disabled link or substitute destination. |
-| Project route available later | Show Projects and View projects pointing to `/projects`, after route checks; preserve profile content and reading order. |
+PCB traces draw once in 1.6 seconds; timeline entries settle once when scrolled
+into view; disclosures have a brief opening transition. There is no infinite
+loop, flashing, page parallax or scroll hijack. Reduced motion keeps the same
+complete layout, final trace geometry and instant disclosures with all animation
+disabled. Changes to the preference apply while the page is open. See the
+[motion handoff](../UI/motion.md) for durations and implementation boundaries.
 
-Do not add live regions to static content. Loading/error/empty project states
-remain in the MVP spec and are outside this prototype. If fetching profile content
-is proposed later, return the new loading/error requirements for a design decision.
+Project destinations, contact, original CV download and yearly lessons remain
+outside this revision. Keep working Profile/Experience/Skills anchors and the
+existing temporary Projects omission pending the owner's final decision.

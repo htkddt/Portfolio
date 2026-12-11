@@ -1,7 +1,8 @@
 # Profile page specification
 
-Status: Engineering Journal direction selected by Kiet on 8 December 2026 and
-confirmed for implementation by Leader. On 8 December 2026, Kiet authorized
+Status: chip and web design revision requested by Kiet and handed to Designer on
+11 December 2026, superseding the earlier Engineering Journal composition.
+The current React implementation still uses that earlier design. On 8 December 2026, Kiet authorized
 publication of his professional profile and Leader instructed replacement of the
 sample React content using his supplied CV. The MVP checklist remains the
 acceptance baseline. Final navigation and review remain pending.
@@ -14,8 +15,11 @@ authorize deployment, merging or publishing the original CV.
 
 ## Scope and implementation boundary
 
-Design `/` with an introduction, reverse chronological experience and grouped
-skills. Contact links and a portrait are optional and require separate approval.
+Design `/` with avatar/initials beside the name, one introduction sentence, two
+compact expertise groups, reverse chronological experience and grouped skills.
+Each role shows one sourced highlight and opens remaining content on demand.
+Use PCB-inspired linework and finite motion with a complete reduced-motion state.
+No portrait file has been supplied; use initials until an approved image is added.
 The profile is static React content and must remain readable if the backend is
 unavailable. Project listing/detail pages, backend contracts, deployment and CV
 downloads are outside this change.
@@ -23,18 +27,21 @@ downloads are outside this change.
 The [interaction design](../designs/UX/profile.md) defines reading order, states,
 responsive behavior and keyboard handling. The
 [HTML design preview](../designs/UI/profile.html) is an editable, standalone
-prototype containing marked sample copy and placeholders. It is not the React
-page and must not be copied into production with its sample content.
+prototype using verified professional fields from `frontend/src/profile.js`,
+with the same role/date/contribution and skill data. It is not the React page.
+Its review notice and replay control are prototype-only. The
+[motion/avatar handoff](../designs/UI/motion.md) defines the animation and config contract.
 The [verification cases](../tests/profile.md) are recorded before implementation.
 
 ## Decisions for confirmation
 
 | Decision | Proposed candidate | Approval state |
 | --- | --- | --- |
-| Layout direction | Engineering Journal: navy canvas, green accent, monospace labels; asymmetric 1.4:1 desktop grid, latest experience card, earlier-role timeline and grouped skills. Maximum 1120 px; single column below 960 px. | Direction selected by Kiet; revised candidate awaiting review |
+| Layout direction | Chip and web: navy/green/cyan PCB identity, avatar/name and concise introduction, two expertise cards; timeline plus toolkit below. Maximum 1216 px, single body column below 1024 px. | Requested direction; revised prototype for review and React handoff |
 | Language | English labels and professional prose from the supplied English CV. | Authorized by Leader's content handoff |
 | Navigation during the profile-only stage | Profile, Experience and Skills are working in-page links. Omit Projects and View projects until `/projects` exists and is verified. Do not link to a placeholder or health screen. | Awaiting Kiet |
-| Optional assets | No portrait, contact links or downloadable CV in this profile revision. Keep the original CV and unrelated personal data internal. | Outside the professional-content handoff |
+| Avatar | Fixed avatar frame beside name, HK initials for empty/error source; use one profile.avatar config in the React update. No upload/admin flow. | Requested by Kiet; image not yet supplied |
+| Other optional assets | No contact links or downloadable CV in this revision. Keep the original CV and unrelated personal data internal. | Outside this design update |
 | Public content | Use the CV identity, profile paragraph, both professional roles with dates/contributions, and technical skill groups. | Kiet authorized professional publication; source comparison required |
 
 The staged navigation proposal differs from the full MVP's two-link header and
@@ -45,11 +52,12 @@ AC3/AC4/AC6 for the project delivery. Once the destination exists, restore the
 Projects header link and View projects action to `/projects`; do not introduce
 project cards in the profile delivery.
 
-The selected Engineering Journal direction supersedes the earlier light,
-single-column desktop proposal. The HTML preview retains historical sample copy;
-React uses the sourced title “Software Engineer.” and professional content.
-Numeric section labels identify reading order, not years of experience,
-proficiency or availability.
+The chip and web direction replaces the previous large-prose Engineering Journal
+preview. The new H1 is the sourced name, with the Software Engineer label beside
+it and one concise sentence synthesized from embedded/C++ tool experience.
+The two expertise groups use verified embedded/system and engineering-tool skills;
+React + NestJS is explicitly the stack of this portfolio, not an employment claim.
+No years-of-experience metric, invented annual lesson or proficiency is added.
 
 ## Public content confirmation record
 
@@ -59,16 +67,19 @@ extracted private working copies stay outside Git and frontend assets.
 
 | Field | Sourced public scope | Current state |
 | --- | --- | --- |
-| Identity and introduction | Huynh Tuan Kiet (case normalized from the CV); Software Engineer; original profile paragraph and embedded/C/C++ focus. | CV p. 1; authorized |
+| Identity and introduction | Huynh Tuan Kiet; Software Engineer. New preview shortens the original paragraph to a single sentence grounded in embedded software and C/C++ engineering tools. | Authorized source; visual synthesis for review |
 | Latest experience | Embedded Software Engineer, Ban Vien Corporation (Onsite at Renesas), May 2026–Present; SCP project, technologies and six original contribution bullets. | CV p. 1; authorized |
 | Earlier experience | C++ Developer, TerraLogic Inc., Jun 2024–May 2026; NoC development tools, technologies and five original contribution bullets. | CV p. 1; authorized |
 | Skills | Programming; Embedded & System; Protocols; Testing & Quality; Tools. Preserve the original 32 labels and group order. | CV p. 2; authorized |
-| Contact, images, CV download | Omitted; no original CV, personal contact payload or portrait is included. | Outside this revision |
+| Avatar | HK initials; optional image source empty. No photograph or synthetic portrait is included. | Requested placeholder state; actual image pending |
+| Contact, CV download | Omitted; no original CV or personal contact payload is included. | Outside this revision |
 | Other CV sections | Standalone projects, education, location and language scores are not part of this profile-content revision. | Omitted |
 
 Public fields live in `frontend/src/profile.js`. Each role keeps its supplied
-month/year range; the latest role has its own card and earlier roles form a
-reverse chronological timeline. Do not split multi-year contributions into
+month/year range. In the new prototype, both roles form a timeline with their
+first contribution visible; remaining contributions, project and technologies
+are inside native disclosures. All five skill groups/32 labels remain available
+through group disclosures. Do not split multi-year contributions into
 invented annual milestones. This array can accept future owner-supplied entries.
 
 Owner verification still needed: confirm that May 2026–Present and the current
@@ -78,10 +89,13 @@ precision, seniority, performance metrics or proficiency rankings are inferred.
 
 ## Delivery and evidence
 
-The React profile implements the selected layout at `/` with sourced professional
-content, a matching title/description and no sample placeholders. It retains
-`noindex, nofollow` while the PR is Draft; deployment is separate work. The
-standalone HTML remains a design reference and is not the current content source.
+The existing React profile at `/` still uses the prior Engineering Journal
+layout and professional content. This design-only revision changes the HTML
+preview and handoff documents; Developer will port the new layout, disclosures,
+motion and avatar config on the same branch/PR. The current React title/metadata,
+noindex directive, source data and application behavior are unchanged.
+Deployment remains separate work. Prototype evidence does not verify the future
+React implementation.
 
 Profile navigation focuses main or the target H2 and supports direct hash entry,
 Back/Forward and reactivation without duplicate history. The static profile makes

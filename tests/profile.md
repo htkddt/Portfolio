@@ -7,13 +7,15 @@ Prepared before React implementation. Baseline: [MVP](../specs/mvp.md),
 These cases are an acceptance plan, not recorded application passes. Prototype
 checks must be reported separately from React and approved-content checks.
 Kiet has authorized professional content from his CV. The current React profile
-must use sourced copy; the standalone HTML remains a historical sample prototype.
+must use sourced copy. The current standalone HTML is the chip and web revision;
+the React app still implements the prior Engineering Journal design. Earlier
+verification records below are historical and do not validate the next React update.
 
 | Case / AC | Steps | Expected result |
 | --- | --- | --- |
 | Content / AC1, AC7 subset | Compare rendered identity, introduction, role/date/project/contribution fields, 32 skills, title and metadata with the CV professional sections and `specs/profile.md`. Inspect source and hidden content as well. | Only authorized professional facts appear. Exact month ranges, two roles in reverse chronology, five skill groups and no sample placeholders. No original CV, private contact payload, invented yearly lessons or unsupported metrics. |
-| Reading order / AC1, AC6 | Open `/`; inspect headings, landmarks and accessibility tree. | One H1; introduction → latest experience → earlier experience → skills → optional contacts. Role H3s and group H3s sit under the right H2. Nav is labeled; skill tags remain lists. |
-| Viewports / AC5 | Capture 360×800, 768×1024 and 1440×1000 at default text size. Check long organization names, dates, skill labels and URLs. | At 1440 px, introduction/latest role form the first 1.4:1 row and timeline/skills the second. Below 960 px, one column in DOM order. Header wraps; no horizontal document overflow, clipped controls or overlaps. |
+| Reading order / AC1, AC6 | Open `/`; inspect headings, landmarks and accessibility tree. | One H1 name; avatar and introduction → two expertise groups → experience → toolkit. No employer web claim; native summaries and skill lists have clear names/roles. |
+| Viewports / AC5 | Capture 360×800, 768×1024 and 1440×1000 at default text size. Check long organization names, dates, skill labels and URLs. | At 1440 px, identity/art and timeline/toolkit use asymmetric columns. Below 1024 px, body is one column in DOM order; expertise groups stack below 768 px. Header wraps, no overflow or overlap. |
 | Text resize / AC5 | In the browser, double text size at each viewport; inspect and capture. Also test browser zoom 200% and record resulting CSS viewport. | Text and controls grow/reflow, all content and focus remain usable. CSS root-font doubling is useful prototype evidence but does not replace browser text/zoom checks on React. |
 | Keyboard / AC6 | Reload without hash. Tab to skip link, Enter; reload and Tab through each header/contact link; Shift+Tab back; Enter each link. | Skip link is visible on focus and focuses main; target headings receive visible focus and are not ordinary Tab stops; forward/reverse order matches DOM. No trap or offscreen focus. Space is not required to activate links. |
 | Hash / AC6 | Open `/#skills`, then activate Experience; use Back/Forward, reload, and activate the current section again. | Correct heading gets focus and is visible; history returns to the selected section; reactivation does not create duplicate entries. Empty hash targets main. |
@@ -24,13 +26,54 @@ must use sourced copy; the standalone HTML remains a historical sample prototype
 | Future projects / AC1, AC2, AC3, AC6 | Once project delivery lands, follow header Projects and View projects, reload destination and return. | Both navigate to real `/projects`; route focus and return behavior match MVP. Outside profile-only delivery. |
 | Independence / AC1 | Open the React profile with backend stopped and repeat navigation. | Approved static profile remains readable and usable; no connection-check copy in the public profile. |
 | Build / AC8 subset | In `frontend/`, run `npm ci` and `npm run build`; run relevant automated tests after updating health-screen assumptions. | Build succeeds; record commands, exit codes and full implementation SHA. Health functionality remains verified separately. |
+| Compact content / AC1, AC7 | Load with all disclosures closed, then open every role and skill group. Compare with `frontend/src/profile.js`. | Two visible highlights, one per role. Remaining five/latest and four/earlier contributions, exact dates, projects/technologies and all 32 skills remain available. No duplicate or omitted contribution. |
+| Disclosure / AC6 | Tab to each role/group summary; open/close with Enter and Space; reverse Tab. Disable JS and repeat. | Native expanded state, stable summary focus, no hidden Tab stops or history writes; multiple disclosures may remain open. Native controls work without JS. |
+| Motion / AC5, AC6 | Capture intro, scroll through timeline, open role details and replay intro from preview control. | Finite 1600ms traces, once-only 420ms milestones, 180ms open transition and immediate close. Content is always available; no endless loop or scroll hijack. |
+| Reduced motion / AC6 | Emulate reduce before loading, toggle disclosure, scroll, then change preference to reduce during an animation. | Static final traces, no CSS or Web Animation running, instant disclosures; layout/content/focus preserved and preview replay disabled. |
+| Avatar / AC1, AC7 | Try empty src, invalid URL, delayed valid test image and successful load. | HK initials for empty/error/loading; correct fixed-size image on success, no layout shift, empty decorative alt beside H1. No public upload/admin control. |
 
 For each executed case record artifact, viewport/text setting, browser, result,
 limitations and full candidate SHA in the PR. Approval-dependent cases remain
 pending until the confirmation exists. A successful prototype check does not
 complete application acceptance or the project flow.
 
-## Prototype verification record
+## Chip and web prototype verification
+
+The 11 December design was checked in Chromium 159.0.8154.6 at 360×800,
+768×1024 and 1440×1000, each at 100% and 200% root font size. All six cases
+had no horizontal document overflow, one H1 containing the sourced name, working
+anchor destinations and control targets at least 44×44 CSS px. Default layout
+checks confirmed one body column at 360/768 px and two at 1440 px. Three default
+screenshots and an expanded mobile disclosure/focus screenshot were inspected.
+
+Data comparisons with the verified profile module passed for two roles, original
+date ranges, project/technology labels, all 11 contributions and 32 skills in
+five groups. Exactly two highlights and no open disclosure are visible initially.
+Keyboard checks passed for skip/next Tab, all 13 preview Tab stops, reverse Tab,
+Enter/Space disclosure opening/closing with stable focus, hash focus and history,
+and forced-color outline. Native disclosures also worked with JavaScript disabled.
+
+Avatar checks passed for empty source, invalid source and a valid abstract test
+image with fixed dimensions and decorative alt; no actual portrait was supplied.
+Delayed image delivery was not explicitly timed. Motion measurements confirmed
+four finite 1600ms traces (two delayed 120ms), 420ms scroll entries, static final
+traces in reduced mode, instant reduced disclosures and cancellation when the
+preference changes during motion. A recorded WebM demonstrates the normal intro,
+scroll and detail interactions. Screenshots and JSON accompany the design handoff.
+Targeted checks also confirmed the normal 180ms disclosure transition and replay
+returning visible focus to main, restarting all four traces without changing history.
+
+Flat palette contrast ratios: primary text 16.73:1 / 14.60:1 / 12.77:1 on canvas,
+panel and raised surface; secondary text 10.44:1 / 9.11:1 / 7.97:1; green/focus
+12.75:1 on canvas and 11.13:1 on panel; cyan on panel 10.16:1. PCB lines/grid
+are decorative, and the subdued mobile artwork sits behind the content.
+
+These are prototype results, not updated React acceptance. Browser zoom,
+OS text settings, screen reader, final owner fact review and the React
+port/build/regression tests remain outstanding for the implementation step.
+Full candidate SHA and the artifact report identify the design handoff in the PR.
+
+## Earlier Engineering Journal prototype verification
 
 The Engineering Journal HTML candidate was checked in headless Chromium 159.0.8154.6.
 At 360×800, 768×1024 and 1440×1000, both default and doubled root font size had
@@ -59,7 +102,7 @@ was run for this design-only candidate. The final application cases above remain
 pending. Screenshots and the measurement report accompany the design handoff;
 the issue/PR records the full candidate SHA.
 
-## Local React verification
+## Earlier React implementation verification
 
 Run `npm ci` and `npm run build` in both apps, then `npm test` in backend and
 frontend. Frontend tests start isolated dev/preview servers and close them when

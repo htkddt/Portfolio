@@ -11,15 +11,17 @@ integration and hosting are separate work.
 The [profile design proposal](specs/profile.md),
 [interaction design](designs/UX/profile.md) and
 [profile verification cases](tests/profile.md) describe the profile draft.
-Open `designs/UI/profile.html` directly in a browser to review its responsive
-layout and keyboard interactions. This standalone preview contains marked sample
-content in the selected Engineering Journal direction: navy background, monospace
-labels and an asymmetric desktop grid that becomes one column on mobile. This
-HTML is a historical design reference. The React app uses real professional copy,
-two roles with their original date ranges and five technical skill groups.
+Open `designs/UI/profile.html` directly in a browser for the next chip and web
+design: avatar initials beside the name, PCB traces, compact expertise groups and
+timeline/toolkit disclosures. It uses verified professional fields and includes
+finite motion plus a reduced-motion alternative. Open role details with Enter or
+Space; use the prototype-only replay control to repeat the circuit motion.
+[Motion and avatar handoff](designs/UI/motion.md) describes the next React update.
+The React app currently retains the prior Engineering Journal layout and source
+content; this design revision has not yet been ported into React.
 Final navigation still awaits confirmation: Projects/View projects remain
 temporarily omitted, and the project entry requirement is pending. The PR stays
-Draft for review; deployment is separate work.
+open for review; deployment is separate work.
 
 ## Prerequisites and installation
 
