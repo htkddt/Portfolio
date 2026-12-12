@@ -3,7 +3,7 @@
 Local foundation for the personal portfolio: React with JavaScript in `frontend/`
 and NestJS with TypeScript in `backend/`. See [MVP spec](specs/mvp.md),
 [acceptance checklist](specs/checklist.md), and [verification cases](tests/local-foundation.md).
-The local React app renders the Engineering Journal profile at `/` using the
+The local React app renders the chip and web profile at `/` using the
 owner-authorized professional content from his CV. The public data module is
 `frontend/src/profile.js`; the original CV is not included. Project APIs, database
 integration and hosting are separate work.
@@ -11,20 +11,45 @@ integration and hosting are separate work.
 The [profile design proposal](specs/profile.md),
 [interaction design](designs/UX/profile.md) and
 [profile verification cases](tests/profile.md) describe the profile draft.
-Open `designs/UI/profile.html` directly in a browser for the next chip and web
+Open `designs/UI/profile.html` directly in a browser for the matching chip and web
 design: avatar initials beside the name, PCB traces, compact expertise groups and
 timeline/toolkit disclosures. It uses verified professional fields and includes
 a gentle circuit signal loop plus a reduced-motion alternative. Open role details
 with Enter or Space; the chip's compact control pauses/resumes its motion.
-[Motion, avatar and contact handoff](designs/UI/motion.md) describes the next React
-update. In the HTML preview, edit the single `profile-config` JSON block for an
+[Motion, avatar and contact handoff](designs/UI/motion.md) describes the implemented
+behavior. In the HTML preview, edit the single `profile-config` JSON block for an
 avatar and contact label/URL records. Only valid filled links appear beside the
 avatar/name; default contacts are empty. No preview/replay panel is shown.
-The React app currently retains the prior Engineering Journal layout and source
-content; this design revision has not yet been ported into React.
+React and the prototype share the revised two-sentence Overview. The portfolio
+stack sentence and aggregate date beside Experience are removed from both;
+each role retains its original month range. React keeps the full source
+introduction in its data module and renders the concise `profile.summary`.
 Final navigation still awaits confirmation: Projects/View projects remain
 temporarily omitted, and the project entry requirement is pending. The PR stays
 open for review; deployment is separate work.
+
+## Update avatar and contacts
+
+Edit `frontend/src/profile.js` for the React app. Place an approved portrait at
+`frontend/public/images/profile.webp` (create the directories if needed), then
+set `avatar: { src: '/images/profile.webp' }`. Leave `src: ''` to show HK initials.
+Loading or broken images retain the initials and fixed frame. No portrait ships
+with this revision; keep the original CV and unrelated files out of `public/`.
+
+In the same file, edit the ordered `contacts` array, for example:
+
+```js
+contacts: [
+  { label: 'LinkedIn', url: 'https://example.com/your-profile' },
+  { label: 'Email', url: 'mailto:you@example.com' },
+],
+```
+
+Replace these example destinations with your actual public URLs before use.
+Facebook and other platforms use the same fields. Empty/invalid entries are
+omitted; labels render as ordinary text. Links keep normal same-tab/mail handler
+behavior. The shipped list is empty. Refresh local preview after edits; run the
+frontend build again for built preview. No upload/admin service is involved.
 
 ## Prerequisites and installation
 

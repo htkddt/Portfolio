@@ -8,8 +8,8 @@ These cases are an acceptance plan, not recorded application passes. Prototype
 checks must be reported separately from React and approved-content checks.
 Kiet has authorized professional content from his CV. The current React profile
 must use sourced copy. The current standalone HTML is the chip and web revision;
-the React app still implements the prior Engineering Journal design. Earlier
-verification records below are historical and do not validate the next React update.
+the React app now implements the same revision and latest Overview/removals.
+Earlier verification records below are historical.
 
 | Case / AC | Steps | Expected result |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ verification records below are historical and do not validate the next React upd
 | Independence / AC1 | Open the React profile with backend stopped and repeat navigation. | Approved static profile remains readable and usable; no connection-check copy in the public profile. |
 | Build / AC8 subset | In `frontend/`, run `npm ci` and `npm run build`; run relevant automated tests after updating health-screen assumptions. | Build succeeds; record commands, exit codes and full implementation SHA. Health functionality remains verified separately. |
 | Compact content / AC1, AC7 | Load with all disclosures closed, then open every role and skill group. Compare with `frontend/src/profile.js`. | Two visible highlights, one per role. Remaining five/latest and four/earlier contributions, exact dates, projects/technologies and all 32 skills remain available. No duplicate or omitted contribution. |
-| Disclosure / AC6 | Tab to each role/group summary; open/close with Enter and Space; reverse Tab. Disable JS and repeat. | Native expanded state, stable summary focus, no hidden Tab stops or history writes; multiple disclosures may remain open. Native controls work without JS. |
+| Disclosure / AC6 | Tab to each role/group summary; open/close with Enter and Space; reverse Tab. Disable JS in the standalone HTML and repeat. | Native expanded state, stable summary focus, no hidden Tab stops or history writes; multiple disclosures may remain open. Native controls work without JS. |
 | Motion / AC5, AC6 | Capture the chip for longer than one cycle, pause/resume, scroll through timeline and open details. | Four 5-second signal loops, once-only 420ms entry/560ms marker accents, 240ms open transition and immediate close. Static tracks always remain readable, focus/history stay stable, no Preview only/Replay panel. |
 | Reduced motion / AC6 | Emulate reduce before loading, toggle disclosure, scroll, then change preference to reduce during a loop. | Complete static traces, no CSS or Web Animation running, instant disclosures; layout/content/focus preserved and motion control removed from Tab order. |
 | Avatar / AC1, AC7 | Try empty src, invalid URL, delayed valid test image and successful load. | HK initials for empty/error/loading; correct fixed-size image on success, no layout shift, empty decorative alt beside H1. No public upload/admin control. |
@@ -39,6 +39,50 @@ For each executed case record artifact, viewport/text setting, browser, result,
 limitations and full candidate SHA in the PR. Approval-dependent cases remain
 pending until the confirmation exists. A successful prototype check does not
 complete application acceptance or the project flow.
+
+## Current React port verification
+
+Run `npm run build` in frontend and backend, then `npm test` in each app.
+The profile suite starts and closes its own Vite dev/preview servers, compares
+React with `designs/UI/profile.html`, and writes evidence under ignored
+`.local-check/profile/`. Browser checks require installed Playwright Chromium;
+see README for installation and local run commands.
+
+The Overview must exactly equal the two sentences supplied in the latest
+handoff in both React and HTML. The portfolio-stack sentence and aggregate
+Experience date are absent from both. The per-role dates remain May 2026–Present
+and Jun 2024–May 2026. Tests compare the 11 contribution strings, project labels,
+five groups and 32 skills across the data module and prototype. Initially only
+two highlights are shown; native disclosures expose the remaining content.
+
+Chromium 159 checks cover dev and built preview at 360×800, 768×1024 and
+1440×1000, root font 100%/200%, default and expanded disclosures, 44px targets
+and aligned skill rows. React/prototype hero and body rectangles match exactly
+at all six settings in reduced mode. Normal-motion and reduced screenshots are
+captured separately. Keyboard checks cover skip, brand focus, navigation,
+Enter/Space disclosure toggling, stable focus/history, Back/Forward and forced
+colors. The profile works with API requests blocked; health is tested separately.
+
+Motion checks run beyond one complete five-second cycle and verify four
+infinite signal animations, pause/resume, 420/560ms milestone animations and
+240ms disclosure opening. Reduced motion is tested before load and live, with
+no running animation and focus transferred from a disappearing motion control.
+Native 200% Chromium zoom yields 720×500 CSS px from 1440×1000, with one-column
+reflow, no horizontal overflow and working skip navigation.
+
+Avatar fixtures check empty, delayed, successful and failed loading, decorative
+alt and stable dimensions. Four valid contact fixtures (Facebook, LinkedIn,
+mailto and a custom platform) and eight empty/invalid records check omission,
+literal labels, accessible names, order/editing and forward/reverse keyboard
+navigation. Demo layouts use example.com and are checked at 360/1440 px with
+100%/200% text. No email link is activated. Default avatar/contact config stays
+empty; real public destinations/portrait are not supplied.
+
+Both builds and test commands pass (frontend 7/7 including nested cases,
+backend 1/1); evidence and full tested SHA are recorded in the PR/handoff.
+Screen reader, native OS text-only settings, actual personal asset review and
+project navigation remain pending. CI is not configured. These results do not
+declare full MVP acceptance. Earlier records below remain historical.
 
 ## 12 December prototype verification
 

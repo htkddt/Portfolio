@@ -1,6 +1,10 @@
 export const profile = {
   name: 'Huynh Tuan Kiet',
   title: 'Software Engineer',
+  displayName: 'Kiet Huynh',
+  avatar: { src: '' },
+  contacts: [],
+  summary: 'I develop software for chip platforms, from configuring ARM interrupts in bootloaders to building C++ tools for Network-on-Chip development on Linux. In both areas, I use structured debugging and automated tests to diagnose issues and verify fixes.',
   focus: 'Embedded systems / C/C++ & system software',
   introduction: 'Software Engineer with experience in embedded and system software development, including ARM GIC investigation, bootloader configuration, C++ tool development, Linux environments, debugging, and Unit Testing. Currently working on Renesas System Control Processor (SCP) software through Ban Vien Corporation, collaborating across IPL, Linux, and BSP teams to address interrupt and cross-die integration topics.',
   experience: [

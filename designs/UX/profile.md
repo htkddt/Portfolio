@@ -3,14 +3,14 @@
 Current design revision: 12 December 2026. This direction responds to Kiet's
 request for a sharper identity, less visible prose, more motion and an avatar.
 It supersedes the earlier Engineering Journal composition in the standalone
-[preview](../UI/profile.html). The React app still has the previous design;
-Developer will port this revision on the same branch and PR.
+[preview](../UI/profile.html) and is implemented in React on the same branch/PR.
 
 Professional facts come from the verified `frontend/src/profile.js` at the
 content handoff. All two roles, exact month ranges, 11 contributions and 32
 skills are retained. The shortened introduction is a synthesis of that content.
-React/NestJS describe this portfolio's stack, not a newly claimed employment
-history. See [specification](../../specs/profile.md) and
+The Overview uses the two sentences supplied in the latest handoff. The
+portfolio-stack line and aggregate date beside Experience are omitted; dates
+remain in each role. See [specification](../../specs/profile.md) and
 [motion/avatar/contact handoff](../UI/motion.md).
 
 ## Reading and visual order
@@ -18,12 +18,11 @@ history. See [specification](../../specs/profile.md) and
 1. Skip to content → Kiet Huynh chip/web brand link → Profile, Experience, Skills.
    The brand links to #main and focuses the introduction, with accessible name
    “Kiet Huynh — introduction”.
-2. Hero: initials/avatar beside the H1 name, Software Engineer label, a single
-   introduction sentence and Explore experience anchor. Filled contact links
+2. Hero: initials/avatar beside the H1 name, Software Engineer label, a
+   two-sentence Overview and Explore experience anchor. Filled contact links
    appear immediately beneath the H1, beside the avatar, before that anchor.
 3. Two compact expertise groups: embedded software (ARM GIC, C/C++, SCP, Linux)
-   and engineering tools/web (C++ tools, Python, TCP/IP). React + NestJS is
-   explicitly labeled as the portfolio stack.
+   and engineering tools/web (C++ tools, Python, TCP/IP).
 4. Experience H2: newest role first, then earlier role. Each has exact dates,
    role, organization and its first sourced contribution visible by default.
 5. A native details/summary per role exposes project, technologies and remaining
@@ -71,9 +70,9 @@ Role/group summaries are native controls: Enter and Space toggle them, focus
 stays on the summary, and the browser exposes expanded/collapsed state. Several
 items may stay open. They do not write history or move focus into prose; closing
 restores compact content immediately. No custom button inside summary, manual
-ARIA state, tab trap or hidden focusable children. With JavaScript disabled,
-native disclosures and anchor destinations still work; content is never gated
-on animation or IntersectionObserver.
+ARIA state, tab trap or hidden focusable children. In the standalone HTML with JavaScript disabled, native disclosures and anchor
+destinations still work. The React app needs JavaScript, but its content is never
+gated on animation or IntersectionObserver.
 
 Brand and Profile target main; Experience targets its H2; Skills targets Toolkit H2. Main
 and H2 targets have tabindex -1 and visible focus. Direct hashes, reload,

@@ -2,8 +2,7 @@
 
 This document accompanies the self-contained [preview](profile.html),
 [interaction design](../UX/profile.md), [profile spec](../../specs/profile.md) and
-[verification cases](../../tests/profile.md). It defines the next React design;
-the current React implementation remains the prior version until Developer ports it.
+[verification cases](../../tests/profile.md). The React app implements this contract alongside the standalone prototype.
 
 ## Motion contract
 
@@ -32,9 +31,8 @@ semantics; preserve that behavior if extracting React components.
 
 ## Avatar contract
 
-The intended React field is `profile.avatar = { src: '' }`, configured in the
-existing `frontend/src/profile.js`. This design revision documents that field;
-Developer adds it when updating React. Empty src means initials, with no network
+The React field is `profile.avatar = { src: '' }`, configured in the
+existing `frontend/src/profile.js`. The field is available in the implemented React profile. Empty src means initials, with no network
 request. A local approved image can later use a public asset URL such as
 `/images/profile.webp`; the example is a path convention, not an existing asset.
 
@@ -47,14 +45,13 @@ aria-hidden container. No broken image icon, empty control or initials animation
 No portrait has been supplied for this revision. Do not create a synthetic likeness
 or extract an unapproved image. No upload, persistent file storage, admin route,
 API or authentication change belongs to this handoff. Provide README instructions
-for changing the single config field when implementing React, and leave any admin
+for changing the single config field, and leave any admin
 upload scope decision to Leader.
 
 ## Contact configuration contract
 
-The same React data module should hold `profile.contacts`, an ordered list of
-`{ label, url }` records alongside `profile.avatar`. This design documents the
-contract; Developer adds these fields to the React implementation. The standalone
+The same React data module holds `profile.contacts`, an ordered list of
+`{ label, url }` records alongside `profile.avatar`. These fields are implemented in the React profile. The standalone
 preview reads both from one `profile-config` JSON block. Its shipped contacts
 array is empty because no personal destinations have been supplied.
 
@@ -93,9 +90,9 @@ its disclosure: six/latest and five/earlier contributions total remain available
 Keep project/technologies inside the same disclosure. Preserve all five skill
 groups/32 labels, with only group names and counts initially visible.
 
-The new introduction is a short synthesis of sourced embedded/C++ tool work.
+The Overview is the two-sentence synthesis supplied in the latest handoff.
 Keep the full sourced introduction available in the data module; add a concise
 display summary for the new hero rather than silently losing the source paragraph.
-The second expertise group separates verified engineering-tool skills from
-“This portfolio: React + NestJS”. It does not assert a web employer or commercial
-React experience. No original CV or unrelated personal fields are included.
+The second expertise group retains verified engineering-tool skills. The
+portfolio-stack sentence and aggregate date beside Experience have been removed
+from both versions. No web employer or commercial React experience is asserted. No original CV or unrelated personal fields are included.
