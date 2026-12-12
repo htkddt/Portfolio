@@ -1,10 +1,12 @@
 # Public routes and deployment proposal
 
-Status: proposed, awaiting Kiet's service and routing decision. The editable
+Status: implemented for PR review with Kiet's permission on 12 December 2026;
+final service/routing approval remains pending. The editable
 [JSON candidate](vercel.proposed.json) is the exact proposed root `vercel.json`.
 Its service roots are relative to the repository root after promotion; this
-design-directory copy is for review. Approval and its date belong in the
-[delivery specification](../../specs/delivery.md) before promotion.
+design-directory copy is for review. Root `vercel.json` contains the same JSON.
+The implementation permission and remaining decisions are recorded in the
+[delivery specification](../../specs/delivery.md).
 
 ## Review decision
 
