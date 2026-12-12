@@ -5,8 +5,14 @@ and NestJS with TypeScript in `backend/`. See [MVP spec](specs/mvp.md),
 [acceptance checklist](specs/checklist.md), and [verification cases](tests/local-foundation.md).
 The local React app renders the chip and web profile at `/` using the
 owner-authorized professional content from his CV. The public data module is
-`frontend/src/profile.js`; the original CV is not included. Project APIs, database
-integration and hosting are separate work.
+`frontend/src/profile.js`; the original CV is not included. Project APIs and database
+integration remain separate work.
+
+The [delivery specification](specs/delivery.md) and
+[public route review](designs/UX/hosting.md) describe the Vercel Services model
+implemented in root `vercel.json` for PR review. Kiet authorized implementation
+on 12 December 2026 and will make the final service/routing/binding decision on
+the PR. Git Preview requires separate permission.
 
 The [profile design proposal](specs/profile.md),
 [interaction design](designs/UX/profile.md) and
@@ -147,8 +153,8 @@ npm run preview
 Backend output is `backend/dist/`; frontend output is `frontend/dist/`. Open
 <http://127.0.0.1:4173> for the profile and <http://127.0.0.1:4173/health>
 to repeat the health check. Preview includes the local
-API proxy. Static files alone do not include a proxy; hosting and production
-API routing must be defined separately before deployment.
+API proxy. Static files alone do not include a proxy; Vercel uses the Services
+routing below when deployed with owner authorization.
 
 ## Automated verification
 
@@ -174,5 +180,49 @@ history, forced colors and native Chromium tab zoom at 200%. A test-only local
 extension sets tab zoom; it is not part of the app. Screenshots and measurements
 are written to ignored `.local-check/profile/`. See [profile cases](tests/profile.md)
 for the source comparison, owner verification items and screen-reader checks.
-Test sources live in `tests/integration_test/`. These are local checks;
-no CI workflow is configured yet. Record results against the full PR head SHA.
+Test sources live in `tests/integration_test/`. Backend tests also start the
+TypeScript and compiled entrypoints on custom ports and verify the API prefix.
+Record results against the full PR head SHA.
+
+## CI and Vercel Services
+
+`.github/workflows/ci.yml` runs on pull requests targeting `main` and pushes to
+`main`. The stable check name is **PPW CI**. It uses Node 24, runs `npm ci` against
+both app lockfiles, builds both apps, runs backend tests, installs Playwright
+Chromium with Linux system dependencies, then runs frontend tests. Both suites
+need `backend/dist`; profile preview also needs `frontend/dist`.
+Kiet chooses whether to require this check in main protection.
+
+Root `vercel.json` defines one project with `backend` (NestJS, `backend`,
+`src/main.ts`) and `frontend` (Vite, `frontend`). `/api` and `/api/*` reach
+NestJS with their original paths; every other path reaches frontend. Only the
+frontend service rewrites `/health` to `/index.html`. There are no internal-only
+services or bindings. The browser still fetches `/api/health` from its own origin;
+`BACKEND_URL` configures only the original Vite local proxy. No secrets or extra
+environment variables are required by the current health endpoint.
+
+With Vercel CLI installed, run from the repository root:
+
+```powershell
+vercel dev --local --listen 127.0.0.1:3100
+```
+
+`--local` uses local configuration without creating/linking a Vercel project or
+pulling remote settings/environment variables. Verified with CLI 66.6.0.
+Open <http://127.0.0.1:3100> and load/reload
+<http://127.0.0.1:3100/health>. Expect the profile and `Backend connected.`.
+`/api/health` returns 200 JSON `{"status":"ok"}`; `/api`, `/api/` and
+`/api/missing` return NestJS JSON 404. Stop with Ctrl+C. The two-terminal
+development and build-preview commands above remain supported.
+
+The NestJS builder detects entrypoints by a direct `@nestjs/core` import.
+The bootstrap constructs the application in `src/main.ts` and shares prefix
+and shutdown configuration with the test factory, so the builder selects the
+HTTP bootstrap instead of the factory in `src/app.ts`.
+
+See [delivery verification](tests/delivery.md) for the reusable browser/HTTP
+smoke test against an existing origin. Normal `npm test` skips that external
+origin test unless `DELIVERY_ORIGIN` is set. Local Vercel checks do not establish
+Git Preview or production compatibility. Kiet owns project setup at repo root,
+integration/settings, Preview permission/access, final configuration approval,
+merge and production release.
