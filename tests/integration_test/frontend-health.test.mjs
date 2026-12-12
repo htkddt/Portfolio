@@ -39,7 +39,7 @@ test('React connects through the local proxy in development and build preview', 
 
       const healthResponse = page.waitForResponse((response) =>
         response.url().endsWith('/api/health') && response.status() === 200);
-      await page.goto(`http://127.0.0.1:${address.port}`);
+      await page.goto(`http://127.0.0.1:${address.port}/health`);
       assert.deepEqual(await (await healthResponse).json(), { status: 'ok' });
       await page.getByRole('status').filter({ hasText: 'Backend connected.' }).waitFor();
 

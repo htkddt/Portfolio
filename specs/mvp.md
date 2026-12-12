@@ -20,6 +20,29 @@ Luồng chính đi từ hồ sơ qua View projects, chọn dự án, đọc chi 
 
 Đề xuất giới hạn vùng nội dung desktop ở 1120 px. Hồ sơ và chi tiết dùng một cột, danh sách dùng hai cột khi đủ chỗ. Mobile dùng một cột, giữ thứ tự nội dung. Hai liên kết điều hướng luôn hiện và có thể xuống dòng. Đề xuất nền sáng trung tính, một màu nhấn, kiểu chữ hệ thống, phân cấp tiêu đề rõ ràng. Màu cụ thể, ảnh đại diện và thiết kế chi tiết chờ xác nhận trong giai đoạn thiết kế giao diện.
 
+Riêng trang hồ sơ, Kiet đã chọn hướng **Nhật ký kỹ thuật** ngày 08/12/2026,
+thay cho đề xuất nền sáng và một cột desktop ở trên: nền xanh than, nhãn monospace,
+lưới desktop bất đối xứng, giới thiệu là khối chính, kinh nghiệm gần nhất có ô
+riêng, các vai trò trước theo timeline và kỹ năng chia nhóm. Mobile vẫn một cột
+giới thiệu → kinh nghiệm → kỹ năng. [Thiết kế hồ sơ](profile.md) ghi chi tiết
+bản mẫu mới và các quyết định còn mở. Lựa chọn phong cách chưa phê duyệt nội dung
+công khai hoặc phương án điều hướng tạm thời.
+
+Ngày 11/12/2026, Kiet yêu cầu nhận diện **chip và web**, ít chữ hơn và thêm
+chuyển động. Bản thiết kế mới ưu tiên avatar/chữ cái đầu cạnh tên, giới thiệu
+một câu và hai nhóm chuyên môn. Kinh nghiệm giữ timeline, mỗi vai trò hiện một
+đóng góp và mở chi tiết khi cần. Đường mạch PCB, chuyển động hữu hạn và phương
+án `prefers-reduced-motion` thay cho bố cục bản mẫu trước; thông tin nghề nghiệp
+đã được phép công khai ngày 08/12/2026. Xem [thiết kế hồ sơ](profile.md) và
+[handoff chuyển động/avatar](../designs/UI/motion.md). Bản React sẽ được Developer
+cập nhật sau bàn giao thiết kế; luồng upload avatar quản trị chưa nằm trong scope.
+
+Ngày 12/12/2026, bổ sung liên kết tên **Kiet Huynh** về phần giới thiệu, căn đều
+thẻ kỹ năng, mở rộng đường mạch cho mobile và tín hiệu chạy vòng lặp nhẹ mặc định
+(có điều khiển tạm dừng và bản tĩnh khi giảm chuyển động). Bỏ ô Preview/Replay.
+Liên hệ được cấu hình cùng avatar bằng danh sách nhãn/URL, hỗ trợ http/https và
+mailto, chỉ hiện mục đã điền hợp lệ; chưa có URL cá nhân được cung cấp cho bản mẫu.
+
 Dùng các vùng header, nav, main, footer, một H1 mỗi trang và skip link đến main. Dùng liên kết để điều hướng và nút cho Retry. Tab và Shift+Tab theo thứ tự đọc, Enter mở liên kết, Enter hoặc Space kích hoạt nút. Focus nhìn thấy rõ, không bị che hoặc kẹt. Đề xuất tương phản chữ thường từ 4.5:1 và vùng nhấn chính từ 44 × 44 px.
 
 | Trạng thái | Hành vi đề xuất |

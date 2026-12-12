@@ -3,8 +3,53 @@
 Local foundation for the personal portfolio: React with JavaScript in `frontend/`
 and NestJS with TypeScript in `backend/`. See [MVP spec](specs/mvp.md),
 [acceptance checklist](specs/checklist.md), and [verification cases](tests/local-foundation.md).
-This foundation provides a connection check; portfolio content, project APIs,
-database integration, and hosting are separate work.
+The local React app renders the chip and web profile at `/` using the
+owner-authorized professional content from his CV. The public data module is
+`frontend/src/profile.js`; the original CV is not included. Project APIs, database
+integration and hosting are separate work.
+
+The [profile design proposal](specs/profile.md),
+[interaction design](designs/UX/profile.md) and
+[profile verification cases](tests/profile.md) describe the profile draft.
+Open `designs/UI/profile.html` directly in a browser for the matching chip and web
+design: avatar initials beside the name, PCB traces, compact expertise groups and
+timeline/toolkit disclosures. It uses verified professional fields and includes
+a gentle circuit signal loop plus a reduced-motion alternative. Open role details
+with Enter or Space; the chip's compact control pauses/resumes its motion.
+[Motion, avatar and contact handoff](designs/UI/motion.md) describes the implemented
+behavior. In the HTML preview, edit the single `profile-config` JSON block for an
+avatar and contact label/URL records. Only valid filled links appear beside the
+avatar/name; default contacts are empty. No preview/replay panel is shown.
+React and the prototype share the revised two-sentence Overview. The portfolio
+stack sentence and aggregate date beside Experience are removed from both;
+each role retains its original month range. React keeps the full source
+introduction in its data module and renders the concise `profile.summary`.
+Final navigation still awaits confirmation: Projects/View projects remain
+temporarily omitted, and the project entry requirement is pending. The PR stays
+open for review; deployment is separate work.
+
+## Update avatar and contacts
+
+Edit `frontend/src/profile.js` for the React app. Place an approved portrait at
+`frontend/public/images/profile.webp` (create the directories if needed), then
+set `avatar: { src: '/images/profile.webp' }`. Leave `src: ''` to show HK initials.
+Loading or broken images retain the initials and fixed frame. No portrait ships
+with this revision; keep the original CV and unrelated files out of `public/`.
+
+In the same file, edit the ordered `contacts` array, for example:
+
+```js
+contacts: [
+  { label: 'LinkedIn', url: 'https://example.com/your-profile' },
+  { label: 'Email', url: 'mailto:you@example.com' },
+],
+```
+
+Replace these example destinations with your actual public URLs before use.
+Facebook and other platforms use the same fields. Empty/invalid entries are
+omitted; labels render as ordinary text. Links keep normal same-tab/mail handler
+behavior. The shipped list is empty. Refresh local preview after edits; run the
+frontend build again for built preview. No upload/admin service is involved.
 
 ## Prerequisites and installation
 
@@ -36,7 +81,12 @@ cd frontend
 npm run dev
 ```
 
-Open <http://127.0.0.1:5173>. The page displays `Backend connected.` when React
+Open <http://127.0.0.1:5173> to review the professional profile. Use Profile, Experience
+and Skills to navigate within the page, or Tab/Shift+Tab and Enter to check focus.
+The first Tab reveals Skip to content. The profile works without the backend.
+
+Open <http://127.0.0.1:5173/health> for the local connection check, separate from
+the profile. This page displays `Backend connected.` when React
 receives `{"status":"ok"}` from NestJS. In browser developer tools, Network shows
 `GET /api/health` with status 200 and that JSON body. Use Retry to repeat the call.
 Stop the backend and retry to see the error; restart it and retry to recover.
@@ -95,7 +145,8 @@ npm run preview
 ```
 
 Backend output is `backend/dist/`; frontend output is `frontend/dist/`. Open
-<http://127.0.0.1:4173> and repeat the health check. Preview includes the local
+<http://127.0.0.1:4173> for the profile and <http://127.0.0.1:4173/health>
+to repeat the health check. Preview includes the local
 API proxy. Static files alone do not include a proxy; hosting and production
 API routing must be defined separately before deployment.
 
@@ -117,5 +168,11 @@ npm test
 Backend tests verify the HTTP health contract and 404 handling. Chromium tests
 verify an actual React request through the Vite proxy in development and build
 preview, a custom backend port, malformed responses, HTTP failure, Retry and
-recovery. Test sources live in `tests/integration_test/`. These are local checks;
+recovery at `/health`. Profile tests verify dev/build-preview rendering without
+backend requests, responsive layout, doubled root font, keyboard focus, hashes,
+history, forced colors and native Chromium tab zoom at 200%. A test-only local
+extension sets tab zoom; it is not part of the app. Screenshots and measurements
+are written to ignored `.local-check/profile/`. See [profile cases](tests/profile.md)
+for the source comparison, owner verification items and screen-reader checks.
+Test sources live in `tests/integration_test/`. These are local checks;
 no CI workflow is configured yet. Record results against the full PR head SHA.
