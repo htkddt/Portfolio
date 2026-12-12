@@ -37,6 +37,12 @@ một câu và hai nhóm chuyên môn. Kinh nghiệm giữ timeline, mỗi vai t
 [handoff chuyển động/avatar](../designs/UI/motion.md). Bản React sẽ được Developer
 cập nhật sau bàn giao thiết kế; luồng upload avatar quản trị chưa nằm trong scope.
 
+Ngày 12/12/2026, bổ sung liên kết tên **Kiet Huynh** về phần giới thiệu, căn đều
+thẻ kỹ năng, mở rộng đường mạch cho mobile và tín hiệu chạy vòng lặp nhẹ mặc định
+(có điều khiển tạm dừng và bản tĩnh khi giảm chuyển động). Bỏ ô Preview/Replay.
+Liên hệ được cấu hình cùng avatar bằng danh sách nhãn/URL, hỗ trợ http/https và
+mailto, chỉ hiện mục đã điền hợp lệ; chưa có URL cá nhân được cung cấp cho bản mẫu.
+
 Dùng các vùng header, nav, main, footer, một H1 mỗi trang và skip link đến main. Dùng liên kết để điều hướng và nút cho Retry. Tab và Shift+Tab theo thứ tự đọc, Enter mở liên kết, Enter hoặc Space kích hoạt nút. Focus nhìn thấy rõ, không bị che hoặc kẹt. Đề xuất tương phản chữ thường từ 4.5:1 và vùng nhấn chính từ 44 × 44 px.
 
 | Trạng thái | Hành vi đề xuất |

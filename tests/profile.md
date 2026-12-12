@@ -28,16 +28,59 @@ verification records below are historical and do not validate the next React upd
 | Build / AC8 subset | In `frontend/`, run `npm ci` and `npm run build`; run relevant automated tests after updating health-screen assumptions. | Build succeeds; record commands, exit codes and full implementation SHA. Health functionality remains verified separately. |
 | Compact content / AC1, AC7 | Load with all disclosures closed, then open every role and skill group. Compare with `frontend/src/profile.js`. | Two visible highlights, one per role. Remaining five/latest and four/earlier contributions, exact dates, projects/technologies and all 32 skills remain available. No duplicate or omitted contribution. |
 | Disclosure / AC6 | Tab to each role/group summary; open/close with Enter and Space; reverse Tab. Disable JS and repeat. | Native expanded state, stable summary focus, no hidden Tab stops or history writes; multiple disclosures may remain open. Native controls work without JS. |
-| Motion / AC5, AC6 | Capture intro, scroll through timeline, open role details and replay intro from preview control. | Finite 1600ms traces, once-only 420ms milestones, 180ms open transition and immediate close. Content is always available; no endless loop or scroll hijack. |
-| Reduced motion / AC6 | Emulate reduce before loading, toggle disclosure, scroll, then change preference to reduce during an animation. | Static final traces, no CSS or Web Animation running, instant disclosures; layout/content/focus preserved and preview replay disabled. |
+| Motion / AC5, AC6 | Capture the chip for longer than one cycle, pause/resume, scroll through timeline and open details. | Four 5-second signal loops, once-only 420ms entry/560ms marker accents, 240ms open transition and immediate close. Static tracks always remain readable, focus/history stay stable, no Preview only/Replay panel. |
+| Reduced motion / AC6 | Emulate reduce before loading, toggle disclosure, scroll, then change preference to reduce during a loop. | Complete static traces, no CSS or Web Animation running, instant disclosures; layout/content/focus preserved and motion control removed from Tab order. |
 | Avatar / AC1, AC7 | Try empty src, invalid URL, delayed valid test image and successful load. | HK initials for empty/error/loading; correct fixed-size image on success, no layout shift, empty decorative alt beside H1. No public upload/admin control. |
+| Skill alignment / AC5 | Expand all groups at each viewport and 200% text. Measure C, ARM GIC, UART and Cantata with their same-row peers. | Uniform zero margins and 1px borders, matching top/bottom edges, text alignment and tag heights within a row. Long tags wrap without clipping. Contribution-list spacing never leaks into skills. |
+| Brand / AC6 | Tab to Kiet Huynh in header and activate with Enter; repeat from the bottom. | Real #main destination, visible focus on main, no meaningless K/ link. Screen-reader link name identifies the introduction. |
+| Contacts / AC1, AC6, AC7 | Test empty config, filled Facebook/LinkedIn/mailto/custom records, partial/invalid items and edited/reordered entries. Tab through links at 360/1440 px. | Empty/invalid entries omitted; full readable labels and accessible names in config order beside avatar/name. No guessed personal URL. Valid same-tab URLs/mailto hrefs preserved; test fixtures never send mail. |
 
 For each executed case record artifact, viewport/text setting, browser, result,
 limitations and full candidate SHA in the PR. Approval-dependent cases remain
 pending until the confirmation exists. A successful prototype check does not
 complete application acceptance or the project flow.
 
-## Chip and web prototype verification
+## 12 December prototype verification
+
+The feedback revision passed Chromium 159.0.8154.6 checks at 360×800,
+768×1024 and 1440×1000, with default and doubled root font. Six layout cases
+and six expanded-skill cases had no horizontal overflow. Measured first-row
+tag edges, heights, text positions, 1px borders and zero margins matched,
+including C, ARM GIC, UART and Cantata. Contribution-list margins and padding
+are now scoped only to role details. Default and expanded-skill desktop/mobile
+screenshots were visually inspected.
+
+The Kiet Huynh brand link focuses main on Enter. The default 14-stop sequence,
+reverse Tab, skip link, Enter/Space disclosures, hashes/history, visible focus,
+forced colors and native disclosures without JavaScript passed. All 11 source
+contributions and 32 skills still match the verified profile module.
+
+The shipped contact list is empty and hidden. Four demo links using example.com
+destinations exercised Facebook, LinkedIn, email and a custom platform; eight
+invalid/partial items were omitted. Config order, edit/remove behavior, literal
+text labels, same-tab hrefs, accessible names and actual forward/reverse Tab
+passed. Demo contact layouts at 360/1440 px did not overflow, including doubled
+text; avatar remained aligned beside the name. No mail link was activated and
+no personal URL was invented. Demo screenshots are explicitly labeled.
+
+Four 5000ms infinite signal animations remained running beyond one cycle and
+paused/resumed correctly. Timings measured 420ms entry, 560ms marker and 240ms
+disclosure motion. Reduced motion at load and when changed live produced static
+traces and no running animation; restoring the preference restarted the loop.
+When a focused motion control is hidden, Explore experience receives visible
+focus. Old Preview only, Replay and top preview notice are absent. A new WebM
+shows the loop and disclosure/scroll motion. No browser script errors occurred.
+
+Flat text palette contrast remains at least 7.97:1; static PCB tracks now measure
+4.56:1 against the panel, with non-scaling 2.5px underlays/3px signals. Screen
+reader, actual browser zoom/OS text settings and the future React port/build/tests
+remain unverified for this design-only revision. Avatar empty/error/test-image
+states were rechecked; real portrait and delayed-image timing remain outstanding.
+
+The handoff includes screenshots, video and a JSON report linked to the full
+candidate SHA. Earlier records below describe previous versions only.
+
+## 11 December prototype verification (superseded)
 
 The 11 December design was checked in Chromium 159.0.8154.6 at 360×800,
 768×1024 and 1440×1000, each at 100% and 200% root font size. All six cases

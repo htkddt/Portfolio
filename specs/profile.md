@@ -1,7 +1,8 @@
 # Profile page specification
 
 Status: chip and web design revision requested by Kiet and handed to Designer on
-11 December 2026, superseding the earlier Engineering Journal composition.
+11 December 2026, with owner-directed refinements on 12 December 2026,
+superseding the earlier Engineering Journal composition.
 The current React implementation still uses that earlier design. On 8 December 2026, Kiet authorized
 publication of his professional profile and Leader instructed replacement of the
 sample React content using his supplied CV. The MVP checklist remains the
@@ -18,7 +19,9 @@ authorize deployment, merging or publishing the original CV.
 Design `/` with avatar/initials beside the name, one introduction sentence, two
 compact expertise groups, reverse chronological experience and grouped skills.
 Each role shows one sourced highlight and opens remaining content on demand.
-Use PCB-inspired linework and finite motion with a complete reduced-motion state.
+Use readable PCB linework, a gentle default signal loop and static reduced-motion
+state. Align all skill tags, make the Kiet Huynh chip/web brand link focus the
+introduction, and support configurable contact links immediately beside the avatar.
 No portrait file has been supplied; use initials until an approved image is added.
 The profile is static React content and must remain readable if the backend is
 unavailable. Project listing/detail pages, backend contracts, deployment and CV
@@ -29,8 +32,9 @@ responsive behavior and keyboard handling. The
 [HTML design preview](../designs/UI/profile.html) is an editable, standalone
 prototype using verified professional fields from `frontend/src/profile.js`,
 with the same role/date/contribution and skill data. It is not the React page.
-Its review notice and replay control are prototype-only. The
-[motion/avatar handoff](../designs/UI/motion.md) defines the animation and config contract.
+The old preview notice and replay panel are removed. The
+[motion/avatar/contact handoff](../designs/UI/motion.md) defines animation and the
+single configuration contract. Default contacts stay empty until supplied.
 The [verification cases](../tests/profile.md) are recorded before implementation.
 
 ## Decisions for confirmation
@@ -41,7 +45,8 @@ The [verification cases](../tests/profile.md) are recorded before implementation
 | Language | English labels and professional prose from the supplied English CV. | Authorized by Leader's content handoff |
 | Navigation during the profile-only stage | Profile, Experience and Skills are working in-page links. Omit Projects and View projects until `/projects` exists and is verified. Do not link to a placeholder or health screen. | Awaiting Kiet |
 | Avatar | Fixed avatar frame beside name, HK initials for empty/error source; use one profile.avatar config in the React update. No upload/admin flow. | Requested by Kiet; image not yet supplied |
-| Other optional assets | No contact links or downloadable CV in this revision. Keep the original CV and unrelated personal data internal. | Outside this design update |
+| Contacts | Ordered profile.contacts records with label and URL, beside avatar/name; show only valid filled items and support http/https/mailto. | Requested by Kiet; actual destinations not yet supplied |
+| Other optional assets | No downloadable CV in this revision. Keep the original CV and unrelated personal data internal. | Outside this design update |
 | Public content | Use the CV identity, profile paragraph, both professional roles with dates/contributions, and technical skill groups. | Kiet authorized professional publication; source comparison required |
 
 The staged navigation proposal differs from the full MVP's two-link header and
@@ -72,7 +77,8 @@ extracted private working copies stay outside Git and frontend assets.
 | Earlier experience | C++ Developer, TerraLogic Inc., Jun 2024–May 2026; NoC development tools, technologies and five original contribution bullets. | CV p. 1; authorized |
 | Skills | Programming; Embedded & System; Protocols; Testing & Quality; Tools. Preserve the original 32 labels and group order. | CV p. 2; authorized |
 | Avatar | HK initials; optional image source empty. No photograph or synthetic portrait is included. | Requested placeholder state; actual image pending |
-| Contact, CV download | Omitted; no original CV or personal contact payload is included. | Outside this revision |
+| Contacts | Empty default configuration; no inferred Facebook/LinkedIn handles or email from the CV. | Ready for owner-entered labels and URLs |
+| CV download | Omitted; no original CV is included. | Outside this revision |
 | Other CV sections | Standalone projects, education, location and language scores are not part of this profile-content revision. | Omitted |
 
 Public fields live in `frontend/src/profile.js`. Each role keeps its supplied

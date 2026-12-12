@@ -14,9 +14,12 @@ The [profile design proposal](specs/profile.md),
 Open `designs/UI/profile.html` directly in a browser for the next chip and web
 design: avatar initials beside the name, PCB traces, compact expertise groups and
 timeline/toolkit disclosures. It uses verified professional fields and includes
-finite motion plus a reduced-motion alternative. Open role details with Enter or
-Space; use the prototype-only replay control to repeat the circuit motion.
-[Motion and avatar handoff](designs/UI/motion.md) describes the next React update.
+a gentle circuit signal loop plus a reduced-motion alternative. Open role details
+with Enter or Space; the chip's compact control pauses/resumes its motion.
+[Motion, avatar and contact handoff](designs/UI/motion.md) describes the next React
+update. In the HTML preview, edit the single `profile-config` JSON block for an
+avatar and contact label/URL records. Only valid filled links appear beside the
+avatar/name; default contacts are empty. No preview/replay panel is shown.
 The React app currently retains the prior Engineering Journal layout and source
 content; this design revision has not yet been ported into React.
 Final navigation still awaits confirmation: Projects/View projects remain
