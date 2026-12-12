@@ -8,6 +8,12 @@ owner-authorized professional content from his CV. The public data module is
 `frontend/src/profile.js`; the original CV is not included. Project APIs, database
 integration and hosting are separate work.
 
+The [CI and hosting proposal](specs/delivery.md) and
+[public route review](designs/UX/hosting.md) describe the pending Vercel Services
+model. The [JSON candidate](designs/UX/vercel.proposed.json) awaits Kiet's
+service/routing approval before Developer places it at root as `vercel.json`.
+It is a review artifact; the local commands below remain the current run guide.
+
 The [profile design proposal](specs/profile.md),
 [interaction design](designs/UX/profile.md) and
 [profile verification cases](tests/profile.md) describe the profile draft.
