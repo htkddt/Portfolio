@@ -72,5 +72,10 @@ with shared prefix/shutdown configuration. The builder selects `src/main.ts`;
 same-origin smoke and both original local flows pass. Host binding, local npm
 commands, Vite proxy and API prefix did not need adjustment.
 
+The first Linux CI run exposed a test synchronization race: layout was measured
+after changing the media preference but before React hid the motion control.
+The profile test now waits for that observable reduced-motion state before
+comparing geometry. All layout and interaction assertions remain in place.
+
 Git Preview, protection/access and the remote Vercel project remain unverified
 pending separate owner permission. Local CLI evidence does not imply deployment.

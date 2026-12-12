@@ -96,6 +96,8 @@ test('chip/web profile: synchronized content, responsive layout, interaction and
       await checkContent(prototype);
       // Compare actual React/prototype geometry after the same content edits.
       await page.emulateMedia({ reducedMotion: 'reduce' });
+      // React applies matchMedia changes asynchronously; measure the reduced state.
+      await page.locator('.motion-toggle').waitFor({ state: 'hidden' });
       for (const [width, height] of [[360, 800], [768, 1024], [1440, 1000]]) {
         await page.setViewportSize({ width, height });
         await prototype.setViewportSize({ width, height });
